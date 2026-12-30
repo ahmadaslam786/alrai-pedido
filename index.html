@@ -4,7 +4,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#134A20">
 <title>ALRAI Pedido</title>
-<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="ALRAI Pedido">
@@ -38,7 +37,6 @@
   .cinfo input { padding: 9px 10px; font-size: 15px; }
   .cinfo .cbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .cinfo .cbtns button { font-size: 13px; padding: 7px 10px; }
-  .cinfo .cbtns button.wa { background: var(--wa); border-color: var(--wa); color: #fff; }
   .hist div span.ph { color: var(--green); font-weight: 600; }
 
   .rows { display: flex; flex-direction: column; gap: 8px; }
@@ -102,7 +100,7 @@
         <div><label id="lPhone">WhatsApp</label><input id="cPhone" inputmode="tel" placeholder="Client's WhatsApp number" oninput="saveClientInfo()"></div>
         <div><label id="lNote">Note</label><input id="cNote" placeholder="e.g. no cebolla los martes · portal 2º B" oninput="saveClientInfo()"></div>
       </div>
-      <div class="cbtns"><button class="sm" id="btnUsualLoad" onclick="loadUsual()">Usual order</button><button class="sm" id="btnUsualSave" onclick="saveUsual()">Save as usual order</button><button class="sm wa" id="btnReminder" onclick="sendReminder()">Reminder</button></div>
+      <div class="cbtns"><button class="sm" id="btnUsualLoad" onclick="loadUsual()">Usual order</button><button class="sm" id="btnUsualSave" onclick="saveUsual()">Save as usual order</button></div>
     </div>
   </div>
 
@@ -174,90 +172,6 @@ function renderClientInfo() {
 function saveClientInfo() { const name = $('client').value.trim(); if (!name) return; setClientRec(name, { phone: $('cPhone').value.trim(), note: $('cNote').value.trim() }); }
 function loadUsual() { const name = $('client').value.trim(); const r = clientRec(name); if (!name) { toast(t('needClient')); return; } if (!r.usual || !r.usual.length) { toast(t('usualNone')); return; } order = { id: uid(), client: name, items: r.usual.map(it => ({ name: it.name, qty: it.qty })) }; renderRows(); toast(t('loaded')); }
 function saveUsual() { const items = currentOrder().items; const name = $('client').value.trim(); if (!name) { toast(t('needClient')); return; } if (!items.length) { toast(t('addOne')); return; } setClientRec(name, { usual: items }); renderClientInfo(); toast(t('usualSaved')); }
-function sendReminder() {
-  const name = $('client').value.trim(); if (!name) { toast(t('needClient')); return; }
-  let r = clientRec(name); let ph = (r.phone || '').replace(/\D/g, '');
-  if (!ph) { const v = prompt(t('noPhone')); if (!v) return; ph = v.replace(/\D/g, ''); $('cPhone').value = ph; setClientRec(name, { phone: ph }); }
-  open('https://wa.me/' + ph + '?text=' + encodeURIComponent(T[LANG].reminderMsg(name)), '_blank');
-}
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const $ = id => document.getElementById(id);
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-let LOGO_OK = false, LOGO = null, LOGO_W = 0, LOGO_H = 0;
-function jpegSize(b) { let i = 2; while (i < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i+1]; if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b[i+7] * 256 + b[i+8], b[i+5] * 256 + b[i+6]]; i += 2 + b[i+2] * 256 + b[i+3]; } return [0, 0]; }
-async function loadLogo() {
-  if (LOGO !== null) return LOGO;
-  try { const r = await fetch('logo.png'); if (r.ok) { LOGO = new Uint8Array(await r.arrayBuffer()); [LOGO_W, LOGO_H] = jpegSize(LOGO); return LOGO; } } catch (e) {}
-  try { const img = $('logoImg'); if (!img.naturalWidth) return null; const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92)); if (!blob) return null; LOGO = new Uint8Array(await blob.arrayBuffer()); [LOGO_W, LOGO_H] = jpegSize(LOGO); return LOGO; } catch (e) { return null; }
-}
-loadLogo().then(b => { LOGO_OK = !!b; }).catch(() => {});
-const today = () => new Date().toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
-
-/* ---------- static texts ---------- */
-(function applyTexts() {
-  document.documentElement.lang = LANG;
-  $('lClient').textContent = t('client'); $('client').placeholder = t('clientPh'); $('lItems').textContent = t('items'); $('btnAdd').textContent = t('add');
-  $('cols').children[0].textContent = t('item'); $('cols').children[1].textContent = t('unit'); $('cols').children[2].textContent = t('weight');
-  $('hint').textContent = t('weightHint');
-  $('lPhone').textContent = t('phoneLbl'); $('cPhone').placeholder = t('phonePh'); $('lNote').textContent = t('noteLbl'); $('cNote').placeholder = t('notePh'); $('btnUsualLoad').textContent = t('usualLoad'); $('btnUsualSave').textContent = t('usualSave'); $('btnReminder').textContent = t('reminder');
-  $('btnSettings').textContent = t('settings'); $('btnNew').textContent = t('new'); $('btnPrint').textContent = t('print'); $('lHist').textContent = t('history');
-  $('tip').textContent = t('tip'); $('btnShare').textContent = t('share'); $('btnOpen').textContent = t('open');
-  $('lSettings').textContent = t('settings'); $('btnClose').textContent = t('close'); $('lWa').textContent = t('waLabel'); $('lClients').textContent = t('clientsList'); $('lArts').textContent = t('artsList'); $('btnRestore').textContent = t('restore'); $('fArt').placeholder = t('searchArt');
-})();
-
-/* ---------- order state ---------- */
-let order = { id: uid(), client: '', items: [{ name: '', qty: '' }] };
-function renderHeader() { $('hDate').textContent = today(); }
-function addRow(name, qty, focus) { order.items.push({ name: name || '', qty: qty || '' }); renderRows(focus === undefined ? order.items.length - 1 : focus); }
-function delRow(i) { if (order.items.length === 1) order.items = [{ name: '', qty: '' }]; else order.items.splice(i, 1); renderRows(); }
-function renderRows(focusIdx) {
-  const rows = $('rows'); rows.innerHTML = '';
-  order.items.forEach((it, i) => {
-    const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = `<div style="position:relative"><input class="art" autocomplete="off" autocapitalize="words" placeholder="${esc(t('itemPh'))}" value="${esc(it.name)}" oninput="onArt(${i},this.value)" onfocus="suggestArt(${i},this)" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'art',${i})"><div class="pop" id="pop${i}"></div></div>
-      <input class="qty" inputmode="numeric" type="number" min="0" placeholder="0" value="${esc(it.qty)}" oninput="order.items[${i}].qty=this.value" onkeydown="return keyNav(event,'qty',${i})">
-      <div class="peso" title="${esc(t('weightTitle'))}">—</div>
-      <button class="del" onclick="delRow(${i})">×</button>`;
-    rows.appendChild(r);
-  });
-  if (focusIdx !== undefined && focusIdx >= 0) rows.children[focusIdx].querySelector('.art').focus();
-}
-function onArt(i, v) { order.items[i].name = v; suggestArt(i); }
-function commitArt(i) { const n = order.items[i].name.trim(); if (!n) return; if (arts.some(a => norm(a).startsWith(norm(n)))) return; if (!arts.some(a => norm(a) === norm(n))) { arts.push(n); arts.sort((a,b)=>a.localeCompare(b)); set(K.arts, arts); toast(t('savedArt') + n); } }
-function commitClient() { const n = $('client').value.trim(); order.client = n; renderClientInfo(); if (!n) return; if (clients.some(c => norm(c).startsWith(norm(n)))) return; if (!clients.some(c => norm(c) === norm(n))) { clients.push(n); clients.sort((a,b)=>a.localeCompare(b)); set(K.clients, clients); toast(t('savedClient') + n); } }
-
-/* ---------- type-ahead (clients + items, by first letters) ---------- */
-let AC = { idx: 0 };
-function hidePops() { document.querySelectorAll('.pop').forEach(p => p.classList.remove('show')); }
-function match(list, q) { const nq = norm(q); const starts = list.filter(x => norm(x).startsWith(nq)), rest = list.filter(x => !norm(x).startsWith(nq) && norm(x).includes(nq)); return starts.concat(rest).slice(0, 12); }
-const attr = s => JSON.stringify(s).replace(/"/g, '&quot;');
-function renderPop(pop, list, q, onPick, noneText, newLabel) {
-  const isNew = !!q && !list.some(x => norm(x).startsWith(norm(q)));
-  const m = q ? match(list, q) : list.slice(0, 12);
-  let html = isNew ? `<div class="new" onmousedown="event.preventDefault()" onclick="${onPick}1)">${esc(newLabel(q))}</div>` : '';
-  html += m.map((c, i) => `<div class="${i === 0 && !isNew ? 'on' : ''}" onmousedown="event.preventDefault()" onclick="${onPick}0, ${attr(c)})">${esc(c)}</div>`).join('');
-  if (!m.length && !isNew) html += `<div class="none">${esc(noneText)}</div>`;
-  pop.innerHTML = html; pop.classList.add('show'); AC = { idx: 0 };
-}
-function suggestClient() { renderPop($('popClient'), clients, $('client').value.trim(), 'pickClient(', t('noClients'), T[LANG].addClient); }
-function pickClient(isNew, name) { if (!isNew && name) $('client').value = name; commitClient(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.art').focus(); }
-function suggestArt(i, inp) { renderPop($('pop' + i), arts, (inp ? inp.value : order.items[i].name).trim(), `pickArtFor(${i}, `, t('noResults'), T[LANG].addItem); }
-function pickArtFor(i, isNew, name) { const inp = $('rows').children[i].querySelector('.art'); if (!isNew && name) inp.value = name; order.items[i].name = inp.value; commitArt(i); hidePops(); $('rows').children[i].querySelector('.qty').focus(); }
-function keyNav(e, kind, i) {
-  const k = e.key; const pop = kind === 'client' ? $('popClient') : $('pop' + i);
-  if (k === 'ArrowDown' || k === 'ArrowUp') { if (!pop.classList.contains('show')) return; const divs = [...pop.children].filter(d => !d.classList.contains('none')); if (!divs.length) return; e.preventDefault(); AC.idx = (AC.idx + (k === 'ArrowDown' ? 1 : -1) + divs.length) % divs.length; divs.forEach((d, j) => d.classList.toggle('on', j === AC.idx)); divs[AC.idx].scrollIntoView({ block: 'nearest' }); return; }
-  if (k === 'Enter') {
-    e.preventDefault();
-    if (pop.classList.contains('show')) { const divs = [...pop.children].filter(d => !d.classList.contains('none')); const sel = divs[AC.idx] || divs[0]; if (sel) { sel.click(); return; } }
-    if (kind === 'client') { commitClient(); hidePops(); $('rows').children[0].querySelector('.art').focus(); }
-    else if (kind === 'art') { commitArt(i); hidePops(); $('rows').children[i].querySelector('.qty').focus(); }
-    else if (kind === 'qty') { commitArt(i); hidePops(); addRow(); }
-    return;
-  }
-  if (k === 'Backspace' && kind === 'qty' && e.target.value === '' && order.items[i].name === '' && order.items.length > 1) { e.preventDefault(); delRow(i); $('rows').children[Math.max(0, i - 1)].querySelector('.qty').focus(); }
-}
-
 /* ---------- complete order → print / pdf / whatsapp ---------- */
 function currentOrder() {
   const items = order.items.map(it => ({ name: it.name.trim(), qty: it.qty })).filter(it => it.name);
