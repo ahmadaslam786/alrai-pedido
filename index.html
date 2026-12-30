@@ -280,9 +280,10 @@ function drawOrder(o) {
   const text = (x, yy, size, txt, bold, right) => ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + (right ? (x - tw(size, txt)).toFixed(1) : x) + ' ' + yy + ' Td (' + escp(txt) + ') Tj ET');
   const line = (x1, y1, x2, y2) => ops.push(x1 + ' ' + y1 + ' m ' + x2 + ' ' + y2 + ' l S');
   const box = (x, yy, w, h) => ops.push(x + ' ' + yy + ' ' + w + ' ' + h + ' re S');
-  const M = 40, GW = W - 2 * M, CW = GW / 3, ROW = 44, TOP = 700, BOTTOM = 40, PER = Math.floor((TOP - BOTTOM) / ROW);
-  const FS = 18; /* item / unit text size */
-  const fit = (n, maxW) => { n = String(n); let size = FS; if (n.length * size * 0.52 > maxW) size = 14; if (n.length * size * 0.52 > maxW) n = n.slice(0, Math.floor(maxW / (size * 0.52)) - 1) + '…'; return [n, size]; };
+  const M = 40, GW = W - 2 * M, CW = GW / 3, ROW = 33, TOP = 700, BOTTOM = 40, PER = Math.floor((TOP - BOTTOM) / ROW); /* 20 rows per page */
+  const FS = 14; /* item / unit text size */
+  const BOXH = 27; /* weight box height — easy to write in by hand */
+  const fit = (n, maxW) => { n = String(n); let size = FS; if (n.length * size * 0.52 > maxW) size = 12; if (n.length * size * 0.52 > maxW) n = n.slice(0, Math.floor(maxW / (size * 0.52)) - 1) + '…'; return [n, size]; };
   const header = () => {
     if (logo) { const lw = 104, lh = Math.round(lw * LOGO_H / LOGO_W) || 68; ops.push('q ' + lw + ' 0 0 ' + lh + ' ' + M + ' ' + (H - 40 - lh) + ' cm /Im1 Do Q'); }
     const tx = logo ? 160 : M;
@@ -303,11 +304,11 @@ function drawOrder(o) {
       const yy = TOP - 34 - r * ROW; const nm = fit(it.name, CW - 10);
       text(M, yy, nm[1], nm[0]);
       text(M + CW * 2 - 8, yy, FS, it.qty || '', false, true);
-      box(M + CW * 2 + 2, yy - 8, CW - 6, 30);
+      box(M + CW * 2 + 2, yy - 9, CW - 6, BOXH);
     });
     /* ruled lines for the empty rows — the sheet reads as a complete form and the page looks full */
     ops.push('0.78 0.81 0.76 RG 0.8 w');
-    for (let r = chunk.length; r < PER; r++) { const yl = TOP - 34 - r * ROW - 12; line(M, yl, M + GW, yl); }
+    for (let r = chunk.length; r < PER; r++) { const yl = TOP - 34 - r * ROW - 9; line(M, yl, M + GW, yl); }
     ops.push('0 0 0 RG 1 w');
   }
   pages.push(ops);
