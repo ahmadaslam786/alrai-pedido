@@ -278,7 +278,7 @@ function drawOrder(o) {
   const text = (x, yy, size, txt, bold, right) => ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + (right ? (x - tw(size, txt)).toFixed(1) : x) + ' ' + yy + ' Td (' + escp(txt) + ') Tj ET');
   const line = (x1, y1, x2, y2) => ops.push(x1 + ' ' + y1 + ' m ' + x2 + ' ' + y2 + ' l S');
   const box = (x, yy, w, h) => ops.push(x + ' ' + yy + ' ' + w + ' ' + h + ' re S');
-  const M = 40, GAP = 24, GW = (W - 2 * M - GAP) / 2, CW = GW / 3, ROW = 44, TOP = 400, BOTTOM = 36, PER = Math.floor((TOP - BOTTOM) / ROW);
+  const M = 40, GAP = 24, GW = (W - 2 * M - GAP) / 2, CW = GW / 3, ROW = 44, TOP = 432, BOTTOM = 36, PER = Math.floor((TOP - BOTTOM) / ROW);
   const FS = 18; /* item / unit text size */
   const fit = (n, maxW) => { n = String(n); let size = FS; if (n.length * size * 0.52 > maxW) size = 14; if (n.length * size * 0.52 > maxW) n = n.slice(0, Math.floor(maxW / (size * 0.52)) - 1) + '…'; return [n, size]; };
   const colX = g => M + g * (GW + GAP);
@@ -306,6 +306,10 @@ function drawOrder(o) {
       text(gx + CW * 2 - 8, yy, FS, it.qty || '', false, true);
       box(gx + CW * 2 + 2, yy - 8, CW - 6, 30);
     });
+    /* ruled lines for the empty rows — the sheet reads as a complete form and the page looks full */
+    ops.push('0.78 0.81 0.76 RG 0.8 w');
+    for (let g = 0; g < 2; g++) { const used = Math.min(g === 0 ? half : chunk.length - half, PER); for (let r = used; r < PER; r++) { const yl = TOP - 34 - r * ROW - 12; line(colX(g), yl, colX(g) + GW, yl); } }
+    ops.push('0 0 0 RG 1 w');
   }
   pages.push(ops);
   return pages;
