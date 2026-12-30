@@ -44,6 +44,7 @@
   .cols span:nth-child(2), .cols span:nth-child(3) { text-align: center; }
   .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
   button.done { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 17px; background: var(--green); border-color: var(--green); color: #fff; }
+  button.add { display: block; width: 100%; margin-top: 10px; padding: 12px; font-size: 16px; background: var(--green-2); border-color: var(--green); color: var(--ink); font-weight: 700; }
   .hist b.ok { color: var(--green); margin-right: 4px; }
   /* client access: list button + sheet, recent chips */
   .crow { display: flex; gap: 8px; align-items: stretch; }
@@ -119,9 +120,10 @@
       </div>
 
   <div class="card">
-    <h2><span id="lItems">Items</span> <button class="sm" id="btnAdd" onclick="addRow()">Next item</button></h2>
+    <h2><span id="lItems">Items</span></h2>
     <div class="cols" id="cols"><span>Item</span><span>Unit</span><span>Weight</span><span></span></div>
     <div class="rows" id="rows"></div>
+    <button class="add" id="btnAdd" onclick="addRow()">Next item</button>
     <div class="hint" id="hint"></div>
     <button class="done" id="btnDone" onclick="printClient()">Imprimir este cliente</button>
   </div>
