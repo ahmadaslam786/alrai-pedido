@@ -359,7 +359,7 @@ function renderChips() {
   $('chipsClients').innerHTML = clients.map(c => `<span>${esc(c)}<i onclick="delClient(${attr(c)})">×</i></span>`).join('') || `<span class="empty" style="background:none;padding:0">${esc(t('noClientsChip'))}</span>`;
   const f = norm($('fArt').value); $('chipsArts').innerHTML = arts.filter(a => !f || norm(a).includes(f)).map(a => `<span>${esc(a)}<i onclick="delArt(${attr(a)})">×</i></span>`).join('');
 }
-function delClient(c) { clients = clients.filter(x => x !== c); set(K.clients, clients); renderChips(); }
+function delClient(c) { clients = clients.filter(x => x !== c); set(K.clients, clients); const m = info(); delete m[ckey(c)]; set(K.info, m); if ($('client').value.trim() === c) renderClientInfo(); renderChips(); }
 function delArt(a) { arts = arts.filter(x => x !== a); set(K.arts, arts); renderChips(); }
 function setLang(l) { localStorage.setItem('pv_lang', l); location.reload(); }
 function resetArticles() { arts = DEFAULT_ARTS[LANG].slice(); set(K.arts, arts); renderChips(); }
