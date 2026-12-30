@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#134A20">
+<title>ALRAI Pedido</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ALRAI Pedido">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root { --ink:#1B1F1A; --muted:#6B7169; --line:#D9DED6; --bg:#F3F6F1; --card:#FFFFFF; --green:#134A20; --green-2:#E4EFE3; --orange:#F28C28; --wa:#25D366; --red:#C0392B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.35; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  input, button { font: inherit; font-size: 17px; }
+  input { width: 100%; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+  input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-2); }
+  button { border: 1.5px solid var(--ink); background: #fff; color: var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+  button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  button.sm { padding: 6px 10px; font-size: 14px; border-radius: 9px; }
+  button:disabled { opacity: .45; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
+  header.top { position: sticky; top: 0; z-index: 20; background: var(--green); color: #fff; margin: 0 -14px 14px; padding: calc(12px + env(safe-area-inset-top)) 14px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  header.top .l { display: flex; align-items: center; gap: 10px; }
+  header.top .l .dateline { display: block; font-size: 14px; opacity: .92; margin-top: 2px; }
+  header.top .l img { height: 62px; width: auto; max-width: 104px; object-fit: contain; border-radius: 8px; background: #fff; padding: 2px 4px; }
+  header.top .r button:first-child { border-color: rgba(242,140,40,.9); }
+  header.top .r { display: flex; gap: 8px; }
+  header.top button { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); color: #fff; padding: 7px 11px; font-size: 14px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; position: relative; }
+  .card h2 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .card h2 button { font-size: 13px; padding: 5px 10px; }
+  .cinfo { margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--line); }
+  .cinfo .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cinfo label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .cinfo input { padding: 9px 10px; font-size: 15px; }
+  .cinfo .cbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cinfo .cbtns button { font-size: 13px; padding: 7px 10px; }
+  .cinfo .cbtns button.wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+  .hist div span.ph { color: var(--green); font-weight: 600; }
+
+  .rows { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 70px 58px 34px; gap: 6px; align-items: center; }
+  .row input.art { font-weight: 600; }
+  .row input.qty { text-align: center; padding: 12px 4px; }
+  .row .peso { height: 46px; border: 1.5px dashed #B9C1B7; border-radius: 10px; background: #FAFBF8; display: flex; align-items: center; justify-content: center; color: #A6ADA3; font-size: 14px; }
+  .row .del { width: 34px; height: 40px; padding: 0; border-color: transparent; color: var(--red); font-size: 22px; line-height: 1; background: transparent; }
+  .cols { display: grid; grid-template-columns: 1fr 70px 58px 34px; gap: 6px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .cols span:nth-child(2), .cols span:nth-child(3) { text-align: center; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .empty { font-size: 15px; color: var(--muted); padding: 8px 0; }
+  .pop { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: #fff; border: 1.5px solid var(--ink); border-radius: 12px; margin-top: 4px; max-height: 240px; overflow: auto; box-shadow: 0 12px 28px rgba(27,31,26,.18); display: none; }
+  .pop.show { display: block; }
+  .pop div { padding: 11px 12px; border-bottom: 1px solid #EEF1EC; cursor: pointer; }
+  .pop div:last-child { border-bottom: 0; }
+  .pop div.on, .pop div:active { background: var(--green-2); }
+  .pop div.new { color: var(--green); font-weight: 700; }
+  .pop div.none { color: var(--muted); cursor: default; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--ink); padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .bar button { width: 100%; font-size: 16px; padding: 13px 6px; }
+  .bar button.print { background: var(--ink); color: #fff; border-color: #fff; }
+  .bar button.pdf { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar button.wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+  .hist { display: flex; flex-direction: column; gap: 6px; }
+  .hist div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .hist div .btns { display: flex; gap: 6px; margin-left: auto; }
+  .hist div span { color: var(--muted); }
+  details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  .sheet { position: fixed; inset: 0; background: rgba(27,31,26,.5); z-index: 40; display: none; align-items: flex-end; }
+  .sheet.show { display: flex; }
+  .sheet .panel { background: #fff; width: 100%; max-height: 88vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .sheet h3 { font-size: 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .sheet label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; padding: 4px 0; }
+  .chips span { display: inline-flex; align-items: center; gap: 6px; background: var(--green-2); border-radius: 999px; padding: 5px 6px 5px 10px; font-size: 14px; }
+  .chips span i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
+  #toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .tip { font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
+  .pdfview { position: fixed; inset: 0; background: rgba(27,31,26,.7); z-index: 45; display: none; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); }
+  .pdfview.show { display: flex; }
+  .pdfview .frame { flex: 1; background: #fff; border-radius: 14px; overflow: hidden; position: relative; }
+  .pdfview iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .pdfview .acts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 10px; }
+  .pdfview .acts button { padding: 12px; }
+</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="l"><img id="logoImg" src="logo.png" alt="Alrai" onerror="this.style.display='none'"><span class="dateline" id="hDate"></span></div>
+    <div class="r"><button id="btnSettings" onclick="openSettings()">Settings</button><button id="btnNew" onclick="newOrder()">New</button></div>
+  </header>
+
+  <div class="card" style="position:relative">
+    <h2 id="lClient">Client</h2>
+    <input id="client" autocomplete="off" autocapitalize="words" placeholder="Client name" oninput="suggestClient()" onfocus="suggestClient()" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'client')">
+    <div class="pop" id="popClient"></div>
+    <div class="cinfo" id="cinfo">
+      <div class="g2">
+        <div><label id="lPhone">WhatsApp</label><input id="cPhone" inputmode="tel" placeholder="Client's WhatsApp number" oninput="saveClientInfo()"></div>
+        <div><label id="lNote">Note</label><input id="cNote" placeholder="e.g. no cebolla los martes · portal 2º B" oninput="saveClientInfo()"></div>
+      </div>
+      <div class="cbtns"><button class="sm" id="btnUsualLoad" onclick="loadUsual()">Usual order</button><button class="sm" id="btnUsualSave" onclick="saveUsual()">Save as usual order</button><button class="sm wa" id="btnReminder" onclick="sendReminder()">Reminder</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span id="lItems">Items</span> <button class="sm" id="btnAdd" onclick="addRow()">+ Add</button></h2>
+    <div class="cols" id="cols"><span>Item</span><span>Unit</span><span>Weight</span><span></span></div>
+    <div class="rows" id="rows"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <details class="card">
+    <summary id="lHist">Previous orders</summary>
+    <div class="hist" id="hist" style="margin-top:8px"></div>
+  </details>
+  <div class="tip" id="tip"></div>
+</div>
+
+<div class="bar">
+  <button class="print" id="btnPrint" onclick="printOrder()">Print</button>
+  <button class="pdf" id="btnPdf" onclick="pdfOrder()">PDF</button>
+  <button class="wa" id="btnWa" onclick="waOrder()">WhatsApp</button>
+</div>
+
+<div class="sheet" id="settings"><div class="panel">
+  <h3><span id="lSettings">Settings</span> <button class="sm" id="btnClose" onclick="closeSettings()">Close</button></h3>
+  <label>Idioma / Language</label>
+  <div class="cbtns" style="display:flex;gap:6px"><button class="sm" id="btnEs" onclick="setLang('es')">Español</button><button class="sm" id="btnEn" onclick="setLang('en')">English</button></div>
+  <label id="lWa">WhatsApp number to send orders</label>
+  <input id="waNum" inputmode="tel" placeholder="+34 600 000 000" oninput="saveWa()">
+  <label id="lClients">Saved clients (tap × to delete)</label>
+  <div class="chips" id="chipsClients"></div>
+  <label><span id="lArts">Saved items (tap × to delete)</span> · <button class="sm" id="btnRestore" onclick="resetArticles()">Restore list</button></label>
+  <input id="fArt" placeholder="Search item…" oninput="renderChips()" style="margin-bottom:6px">
+  <div class="chips" id="chipsArts"></div>
+</div></div>
+
+<div class="pdfview" id="pdfview"><div class="frame"><iframe id="pdfFrame" title="PDF"></iframe></div><div class="acts"><button id="btnShare" class="primary" onclick="sharePdf()">Share / Save</button><button id="btnOpen" onclick="openPdf()">Open</button><button onclick="closePdf()">✕</button></div></div>
+<div id="toast"></div>
+
+<script>
+/* ---------- language: change LANG to 'es' later — all texts are in T ---------- */
+const COMPANY = 'Alrai';
+const LANG = localStorage.getItem('pv_lang') === 'en' ? 'en' : 'es';
+const T = {
+  en: { client: 'Client', clientPh: 'Client name', items: 'Items', add: '+ Add', item: 'Item', unit: 'Unit', weight: 'Weight', itemPh: 'Type an item…', weightHint: 'The weight column stays blank: the warehouse fills it in when weighing.', weightTitle: 'Filled in at the warehouse', settings: 'Settings', new: 'New', print: 'Print', history: 'Previous orders', noHistory: 'No orders yet', repeat: 'Repeat', remove: 'Remove', confirmRemove: 'Remove this order from the list?', artCount: 'items', phoneLbl: 'WhatsApp', phonePh: 'Client\'s WhatsApp number', noteLbl: 'Note', notePh: 'e.g. no onions on Tuesdays · door 2nd B', usualLoad: 'Usual order', usualSave: 'Save as usual order', usualSaved: 'Usual order saved for this client', usualNone: 'This client has no usual order yet — add items and press Save', needClient: 'Type the client name first', reminder: 'Reminder', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Add the client\'s WhatsApp number first (in the WhatsApp field)',  addClient: q => `+ Add client "${q}"`, addItem: q => `+ Add "${q}"`, noClients: 'No clients saved yet', noResults: 'No results', savedArt: 'Item saved: ', savedClient: 'Client saved: ', addOne: 'Add at least one item', loaded: 'Order loaded as new', waLabel: 'WhatsApp number to send orders', clientsList: 'Saved clients (tap × to delete)', artsList: 'Saved items (tap × to delete)', restore: 'Restore list', searchArt: 'Search item…', close: 'Close', noClientsChip: 'No clients', waPrompt: 'WhatsApp number to send orders (with country code, e.g. 34600000000):', pdfDone: 'PDF created', share: 'Share / Save', open: 'Open', tip: 'PDF shows the file (save or print from there). WhatsApp sends the PDF file — choose WhatsApp in the share sheet. Print opens the PDF for printing.', waTextNote: 'Order attached as PDF', order: 'ORDER', date: 'Date', clientLbl: 'Client', received: 'Received', delivered: 'Delivered', waWeight: 'Weight: filled in at the warehouse when weighing.', ud: 'unit', file: 'Order' },
+  es: { client: 'Cliente', clientPh: 'Nombre del cliente', items: 'Artículos', add: '+ Añadir', item: 'Artículo', unit: 'Unidad', weight: 'Peso', itemPh: 'Escribe un artículo…', weightHint: 'El peso se deja en blanco: lo completa el almacén al pesar.', weightTitle: 'Lo completa el almacén', settings: 'Ajustes', new: 'Nuevo', print: 'Imprimir', history: 'Pedidos anteriores', noHistory: 'Todavía no hay pedidos', repeat: 'Repetir', remove: 'Eliminar', confirmRemove: '¿Eliminar este pedido de la lista?', artCount: 'art.', phoneLbl: 'WhatsApp', phonePh: 'WhatsApp del cliente', noteLbl: 'Nota', notePh: 'ej. sin cebolla los martes · portal 2º B', usualLoad: 'Pedido habitual', usualSave: 'Guardar como habitual', usualSaved: 'Pedido habitual guardado para este cliente', usualNone: 'Este cliente aún no tiene pedido habitual — añade artículos y pulsa Guardar', needClient: 'Escribe primero el nombre del cliente', reminder: 'Recordatorio', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Añade antes el WhatsApp del cliente (campo WhatsApp)',  addClient: q => `+ Añadir cliente «${q}»`, addItem: q => `+ Añadir «${q}»`, noClients: 'Sin clientes guardados todavía', noResults: 'Sin resultados', savedArt: 'Artículo guardado: ', savedClient: 'Cliente guardado: ', addOne: 'Añade al menos un artículo', loaded: 'Pedido cargado como nuevo', waLabel: 'Número de WhatsApp para enviar los pedidos', clientsList: 'Clientes guardados (toca × para borrar)', artsList: 'Artículos guardados (toca × para borrar)', restore: 'Restaurar lista', searchArt: 'Buscar artículo…', close: 'Cerrar', noClientsChip: 'Sin clientes', waPrompt: 'Número de WhatsApp para enviar los pedidos (con prefijo de país, ej. 34600000000):', pdfDone: 'PDF generado', share: 'Compartir / Guardar', open: 'Abrir', tip: 'PDF muestra el archivo (guarda o imprime desde ahí). WhatsApp envía el PDF — elige WhatsApp en el menú compartir. Imprimir abre el PDF para imprimir.', waTextNote: 'Pedido adjunto en PDF', order: 'PEDIDO', date: 'Fecha', clientLbl: 'Cliente', received: 'Recibido', delivered: 'Entregado', waWeight: 'Peso: se completa en el almacén al pesar.', ud: 'ud', file: 'Pedido' }
+};
+const t = (k, vars) => { let s = T[LANG][k]; if (typeof s === 'function') s = s(vars && vars.q); return s; };
+const DEFAULT_ARTS = {
+  en: ['Apple','Apricot','Asparagus','Aubergine','Avocado','Banana','Basil','Beetroot','Blueberry','Broad beans','Broccoli','Cabbage','Carrot','Cauliflower','Celery','Cherry','Cherry tomato','Chinese cabbage','Coriander','Courgette','Cucumber','Endive','Fig','Garlic','Grapes','Green beans','Green pepper','Kiwi','Leek','Lemon','Lettuce','Lime','Mandarin','Mango','Melon','Mint','Mushroom','Onion','Orange','Papaya','Parsley','Peas','Peach','Pear','Persimmon','Pineapple','Plum','Pomegranate','Potato','Pumpkin','Radish','Raspberry','Red cabbage','Red pepper','Romaine lettuce','Salad tomato','Spearmint','Spinach','Spring onion','Strawberry','Sweet potato','Sweetcorn','Swiss chard','Turnip','Watermelon','Washed potato'].sort((a,b)=>a.localeCompare(b)),
+  es: ['Acelga','Aguacate','Ajo','Albaricoque','Alcachofa','Albahaca','Arándano','Apio','Berenjena','Boniato','Brócoli','Calabacín','Calabaza','Caqui','Cebolla','Cebolleta','Cereza','Cilantro','Ciruela','Col','Col china','Col lombarda','Coliflor','Escarola','Espárrago','Espinaca','Fresa','Frambuesa','Granada','Guisante','Habas','Higo','Judía verde','Kiwi','Lechuga','Lechuga romana','Limón','Lima','Mandarina','Mango','Manzana','Melocotón','Melón','Menta','Nabo','Naranja','Papaya','Perejil','Pera','Pepino','Pimiento rojo','Pimiento verde','Piña','Plátano','Puerro','Rábano','Remolacha','Sandía','Tomate','Tomate cherry','Tomate ensalada','Uva','Zanahoria','Patata','Patata lavada','Champiñón','Maíz','Hierbabuena'].sort((a,b)=>a.localeCompare(b,'es'))
+};
+
+/* ---------- storage ---------- */
+const K = { clients: 'pv_clients', info: 'pv_clientInfo', arts: 'pv_articles_' + LANG, orders: 'pv_orders', wa: 'pv_wa' };
+const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+let clients = get(K.clients, []), arts = get(K.arts, null); if (!arts) { arts = DEFAULT_ARTS[LANG].slice(); set(K.arts, arts); }
+let orders = get(K.orders, []);
+const info = () => get(K.info, {});
+const ckey = name => norm(name);
+const clientRec = name => { const m = info(); const k = ckey(name); return m[k] || { phone: '', note: '', usual: [] }; };
+function setClientRec(name, patch) { if (!name) return; const m = info(); const k = ckey(name); m[k] = Object.assign({}, m[k] || { phone: '', note: '', usual: [] }, patch); set(K.info, m); }
+function renderClientInfo() {
+  const name = $('client').value.trim(); const r = clientRec(name);
+  $('cPhone').value = r.phone || ''; $('cNote').value = r.note || '';
+  $('btnUsualLoad').textContent = t('usualLoad') + (r.usual && r.usual.length ? ' (' + r.usual.length + ')' : '');
+}
+function saveClientInfo() { const name = $('client').value.trim(); if (!name) return; setClientRec(name, { phone: $('cPhone').value.trim(), note: $('cNote').value.trim() }); }
+function loadUsual() { const name = $('client').value.trim(); const r = clientRec(name); if (!name) { toast(t('needClient')); return; } if (!r.usual || !r.usual.length) { toast(t('usualNone')); return; } order = { id: uid(), client: name, items: r.usual.map(it => ({ name: it.name, qty: it.qty })) }; renderRows(); toast(t('loaded')); }
+function saveUsual() { const items = currentOrder().items; const name = $('client').value.trim(); if (!name) { toast(t('needClient')); return; } if (!items.length) { toast(t('addOne')); return; } setClientRec(name, { usual: items }); renderClientInfo(); toast(t('usualSaved')); }
+function sendReminder() {
+  const name = $('client').value.trim(); if (!name) { toast(t('needClient')); return; }
+  let r = clientRec(name); let ph = (r.phone || '').replace(/\D/g, '');
+  if (!ph) { const v = prompt(t('noPhone')); if (!v) return; ph = v.replace(/\D/g, ''); $('cPhone').value = ph; setClientRec(name, { phone: ph }); }
+  open('https://wa.me/' + ph + '?text=' + encodeURIComponent(T[LANG].reminderMsg(name)), '_blank');
+}
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let LOGO_OK = false, LOGO = null, LOGO_W = 0, LOGO_H = 0;
+function jpegSize(b) { let i = 2; while (i < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i+1]; if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b[i+7] * 256 + b[i+8], b[i+5] * 256 + b[i+6]]; i += 2 + b[i+2] * 256 + b[i+3]; } return [0, 0]; }
+async function loadLogo() {
+  if (LOGO !== null) return LOGO;
+  try { const r = await fetch('logo.png'); if (r.ok) { LOGO = new Uint8Array(await r.arrayBuffer()); [LOGO_W, LOGO_H] = jpegSize(LOGO); return LOGO; } } catch (e) {}
+  try { const img = $('logoImg'); if (!img.naturalWidth) return null; const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92)); if (!blob) return null; LOGO = new Uint8Array(await blob.arrayBuffer()); [LOGO_W, LOGO_H] = jpegSize(LOGO); return LOGO; } catch (e) { return null; }
+}
+loadLogo().then(b => { LOGO_OK = !!b; }).catch(() => {});
+const today = () => new Date().toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+/* ---------- static texts ---------- */
+(function applyTexts() {
+  document.documentElement.lang = LANG;
+  $('lClient').textContent = t('client'); $('client').placeholder = t('clientPh'); $('lItems').textContent = t('items'); $('btnAdd').textContent = t('add');
+  $('cols').children[0].textContent = t('item'); $('cols').children[1].textContent = t('unit'); $('cols').children[2].textContent = t('weight');
+  $('hint').textContent = t('weightHint');
+  $('lPhone').textContent = t('phoneLbl'); $('cPhone').placeholder = t('phonePh'); $('lNote').textContent = t('noteLbl'); $('cNote').placeholder = t('notePh'); $('btnUsualLoad').textContent = t('usualLoad'); $('btnUsualSave').textContent = t('usualSave'); $('btnReminder').textContent = t('reminder');
+  $('btnSettings').textContent = t('settings'); $('btnNew').textContent = t('new'); $('btnPrint').textContent = t('print'); $('lHist').textContent = t('history');
+  $('tip').textContent = t('tip'); $('btnShare').textContent = t('share'); $('btnOpen').textContent = t('open');
+  $('lSettings').textContent = t('settings'); $('btnClose').textContent = t('close'); $('lWa').textContent = t('waLabel'); $('lClients').textContent = t('clientsList'); $('lArts').textContent = t('artsList'); $('btnRestore').textContent = t('restore'); $('fArt').placeholder = t('searchArt');
+})();
+
+/* ---------- order state ---------- */
+let order = { id: uid(), client: '', items: [{ name: '', qty: '' }] };
+function renderHeader() { $('hDate').textContent = today(); }
+function addRow(name, qty, focus) { order.items.push({ name: name || '', qty: qty || '' }); renderRows(focus === undefined ? order.items.length - 1 : focus); }
+function delRow(i) { if (order.items.length === 1) order.items = [{ name: '', qty: '' }]; else order.items.splice(i, 1); renderRows(); }
+function renderRows(focusIdx) {
+  const rows = $('rows'); rows.innerHTML = '';
+  order.items.forEach((it, i) => {
+    const r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = `<div style="position:relative"><input class="art" autocomplete="off" autocapitalize="words" placeholder="${esc(t('itemPh'))}" value="${esc(it.name)}" oninput="onArt(${i},this.value)" onfocus="suggestArt(${i},this)" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'art',${i})"><div class="pop" id="pop${i}"></div></div>
+      <input class="qty" inputmode="numeric" type="number" min="0" placeholder="0" value="${esc(it.qty)}" oninput="order.items[${i}].qty=this.value" onkeydown="return keyNav(event,'qty',${i})">
+      <div class="peso" title="${esc(t('weightTitle'))}">—</div>
+      <button class="del" onclick="delRow(${i})">×</button>`;
+    rows.appendChild(r);
+  });
+  if (focusIdx !== undefined && focusIdx >= 0) rows.children[focusIdx].querySelector('.art').focus();
+}
+function onArt(i, v) { order.items[i].name = v; suggestArt(i); }
+function commitArt(i) { const n = order.items[i].name.trim(); if (!n) return; if (arts.some(a => norm(a).startsWith(norm(n)))) return; if (!arts.some(a => norm(a) === norm(n))) { arts.push(n); arts.sort((a,b)=>a.localeCompare(b)); set(K.arts, arts); toast(t('savedArt') + n); } }
+function commitClient() { const n = $('client').value.trim(); order.client = n; renderClientInfo(); if (!n) return; if (clients.some(c => norm(c).startsWith(norm(n)))) return; if (!clients.some(c => norm(c) === norm(n))) { clients.push(n); clients.sort((a,b)=>a.localeCompare(b)); set(K.clients, clients); toast(t('savedClient') + n); } }
+
+/* ---------- type-ahead (clients + items, by first letters) ---------- */
+let AC = { idx: 0 };
+function hidePops() { document.querySelectorAll('.pop').forEach(p => p.classList.remove('show')); }
+function match(list, q) { const nq = norm(q); const starts = list.filter(x => norm(x).startsWith(nq)), rest = list.filter(x => !norm(x).startsWith(nq) && norm(x).includes(nq)); return starts.concat(rest).slice(0, 12); }
+const attr = s => JSON.stringify(s).replace(/"/g, '&quot;');
+function renderPop(pop, list, q, onPick, noneText, newLabel) {
+  const isNew = !!q && !list.some(x => norm(x).startsWith(norm(q)));
+  const m = q ? match(list, q) : list.slice(0, 12);
+  let html = isNew ? `<div class="new" onmousedown="event.preventDefault()" onclick="${onPick}1)">${esc(newLabel(q))}</div>` : '';
+  html += m.map((c, i) => `<div class="${i === 0 && !isNew ? 'on' : ''}" onmousedown="event.preventDefault()" onclick="${onPick}0, ${attr(c)})">${esc(c)}</div>`).join('');
+  if (!m.length && !isNew) html += `<div class="none">${esc(noneText)}</div>`;
+  pop.innerHTML = html; pop.classList.add('show'); AC = { idx: 0 };
+}
+function suggestClient() { renderPop($('popClient'), clients, $('client').value.trim(), 'pickClient(', t('noClients'), T[LANG].addClient); }
+function pickClient(isNew, name) { if (!isNew && name) $('client').value = name; commitClient(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.art').focus(); }
+function suggestArt(i, inp) { renderPop($('pop' + i), arts, (inp ? inp.value : order.items[i].name).trim(), `pickArtFor(${i}, `, t('noResults'), T[LANG].addItem); }
+function pickArtFor(i, isNew, name) { const inp = $('rows').children[i].querySelector('.art'); if (!isNew && name) inp.value = name; order.items[i].name = inp.value; commitArt(i); hidePops(); $('rows').children[i].querySelector('.qty').focus(); }
+function keyNav(e, kind, i) {
+  const k = e.key; const pop = kind === 'client' ? $('popClient') : $('pop' + i);
+  if (k === 'ArrowDown' || k === 'ArrowUp') { if (!pop.classList.contains('show')) return; const divs = [...pop.children].filter(d => !d.classList.contains('none')); if (!divs.length) return; e.preventDefault(); AC.idx = (AC.idx + (k === 'ArrowDown' ? 1 : -1) + divs.length) % divs.length; divs.forEach((d, j) => d.classList.toggle('on', j === AC.idx)); divs[AC.idx].scrollIntoView({ block: 'nearest' }); return; }
+  if (k === 'Enter') {
+    e.preventDefault();
+    if (pop.classList.contains('show')) { const divs = [...pop.children].filter(d => !d.classList.contains('none')); const sel = divs[AC.idx] || divs[0]; if (sel) { sel.click(); return; } }
+    if (kind === 'client') { commitClient(); hidePops(); $('rows').children[0].querySelector('.art').focus(); }
+    else if (kind === 'art') { commitArt(i); hidePops(); $('rows').children[i].querySelector('.qty').focus(); }
+    else if (kind === 'qty') { commitArt(i); hidePops(); addRow(); }
+    return;
+  }
+  if (k === 'Backspace' && kind === 'qty' && e.target.value === '' && order.items[i].name === '' && order.items.length > 1) { e.preventDefault(); delRow(i); $('rows').children[Math.max(0, i - 1)].querySelector('.qty').focus(); }
+}
+
+/* ---------- complete order → print / pdf / whatsapp ---------- */
+function currentOrder() {
+  const items = order.items.map(it => ({ name: it.name.trim(), qty: it.qty })).filter(it => it.name);
+  const name = $('client').value.trim(); const r = name ? clientRec(name) : { phone: '', note: '' };
+  return { id: order.id, date: today(), client: name || '—', phone: r.phone || '', note: r.note || '', items };
+}
+function finish() {
+  const o = currentOrder();
+  if (!o.items.length) { toast(t('addOne')); return null; }
+  commitClient(); o.client = $('client').value.trim() || '—';
+  const ix = orders.findIndex(x => x.id === o.id); if (ix >= 0) orders[ix] = o; else orders.unshift(o);
+  orders = orders.slice(0, 500); set(K.orders, orders); renderHist(); return o;
+}
+function printOrder() { const o = finish(); if (!o) return; loadLogo().then(lg => { makePdf(o, lg); openPdf(); }); }
+function waText(o) { return `*${COMPANY} — ${t('order')}*\n${t('date')}: ${o.date}\n${t('clientLbl')}: *${o.client}*${o.phone ? ' (' + o.phone + ')' : ''}${o.note ? '\n' + t('noteLbl') + ': ' + o.note : ''}\n\n${o.items.map(it => `• ${it.name} — ${it.qty || 0} ${t('ud')}`).join('\n')}\n\n_${t('waWeight')}_`; }
+function makePdf(o, lg) { PDF_FILE = new File([buildPdf(o, lg)], `${t('file')}-${o.date.replace(/\//g, '-')}-${o.client.replace(/[^\w\-]+/g, '')}.pdf`, { type: 'application/pdf' }); PDF_URL = URL.createObjectURL(PDF_FILE); $('pdfFrame').src = PDF_URL; return PDF_FILE; }
+async function waOrder() {
+  const o = finish(); if (!o) return;
+  const file = makePdf(o, await loadLogo());
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: waText(o) }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  let ph = get(K.wa, ''); ph = ph.replace(/\D/g, '');
+  if (!ph) { const v = prompt(t('waPrompt')); if (!v) return; ph = v.replace(/\D/g, ''); set(K.wa, ph); $('waNum').value = ph; }
+  const a = document.createElement('a'); a.href = PDF_URL; a.download = file.name; a.click();
+  const note = waText(o) + '\n_(' + t('waTextNote') + ')';
+  open('https://wa.me/' + ph + '?text=' + encodeURIComponent(note), '_blank');
+}
+function openPdf() { if (PDF_URL) window.open(PDF_URL, '_blank'); }
+function closePdf() { $('pdfview').classList.remove('show'); }
+async function sharePdf() { if (!PDF_FILE) return; if (navigator.canShare && navigator.canShare({ files: [PDF_FILE] })) { try { await navigator.share({ files: [PDF_FILE] }); } catch (e) {} } else { const a = document.createElement('a'); a.href = PDF_URL; a.download = PDF_FILE.name; a.click(); } }
+/* minimal PDF writer (Helvetica, WinAnsi) — no libraries */
+function buildPdf(o, logo) {
+  /* A4 landscape, two big column groups (Item | Unit | Weight) — all three columns equally wide */
+  const W = 842, H = 595; const pages = []; let ops = [], y = 0;
+  const escp = s2 => s2.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  const tw = (size, txt) => String(txt).length * size * 0.52;
+  const text = (x, yy, size, txt, bold, right) => ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + (right ? (x - tw(size, txt)).toFixed(1) : x) + ' ' + yy + ' Td (' + escp(txt) + ') Tj ET');
+  const line = (x1, y1, x2, y2) => ops.push(x1 + ' ' + y1 + ' m ' + x2 + ' ' + y2 + ' l S');
+  const box = (x, yy, w, h) => ops.push(x + ' ' + yy + ' ' + w + ' ' + h + ' re S');
+  const M = 40, GAP = 24, GW = (W - 2 * M - GAP) / 2, CW = GW / 3, ROW = 44, TOP = 400, BOTTOM = 36, PER = Math.floor((TOP - BOTTOM) / ROW);
+  const FS = 18; /* item / unit text size */
+  const fit = (n, maxW) => { n = String(n); let size = FS; if (n.length * size * 0.52 > maxW) size = 14; if (n.length * size * 0.52 > maxW) n = n.slice(0, Math.floor(maxW / (size * 0.52)) - 1) + '…'; return [n, size]; };
+  const colX = g => M + g * (GW + GAP);
+  const header = () => {
+    if (logo) { const lw = 104, lh = Math.round(lw * LOGO_H / LOGO_W) || 68; ops.push('q ' + lw + ' 0 0 ' + lh + ' ' + M + ' ' + (H - 40 - lh) + ' cm /Im1 Do Q'); }
+    const tx = logo ? 160 : M;
+    const lbl = t('clientLbl') + ':'; const nx = tx + lbl.length * 14 * 0.56 + 6; text(tx, H - 66, 14, lbl, true); text(nx, H - 66, 22, o.client, true);
+    if (o.phone) text(nx + String(o.client).length * 22 * 0.56 + 14, H - 66, 13, o.phone);
+    if (o.note) text(nx, H - 88, 13, t('noteLbl') + ': ' + o.note);
+    text(W - M, H - 58, 14, t('date') + ': ' + o.date, false, true);
+    for (let g = 0; g < 2; g++) { const gx = colX(g);
+      text(gx, TOP, 15, t('item').toUpperCase(), true);
+      text(gx + CW * 2 - 8, TOP, 15, t('unit').toUpperCase(), true, true);
+      text(gx + CW * 2 + 4, TOP, 15, t('weight').toUpperCase(), true);
+      line(gx, TOP - 6, gx + GW, TOP - 6); }
+  };
+  for (let p0 = 0; p0 < Math.max(o.items.length, 1); p0 += PER * 2) {
+    if (p0 > 0) pages.push(ops);
+    ops = []; header();
+    const chunk = o.items.slice(p0, p0 + PER * 2), half = Math.ceil(chunk.length / 2);
+    chunk.forEach((it, i) => {
+      const g = i < half ? 0 : 1, r = i < half ? i : i - half, gx = colX(g), yy = TOP - 34 - r * ROW;
+      const nm = fit(it.name, CW - 10);
+      text(gx, yy, nm[1], nm[0]);
+      text(gx + CW * 2 - 8, yy, FS, it.qty || '', false, true);
+      box(gx + CW * 2 + 2, yy - 8, CW - 6, 30);
+    });
+  }
+  pages.push(ops);
+  const parts = []; let len = 0; const offs = []; const push = s => { parts.push(s); len += s.length; };
+  const add = s => { offs.push(len); push(s); push('\n'); };
+  push('%PDF-1.4\n');
+  const base = logo ? 6 : 5;
+  add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj');
+  add('2 0 obj\n<< /Type /Pages /Kids [' + pages.map((_, i) => (base + i * 2) + ' 0 R').join(' ') + '] /Count ' + pages.length + ' >>\nendobj');
+  add('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj');
+  add('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj');
+  if (logo) { offs.push(len); push('5 0 obj\n<< /Type /XObject /Subtype /Image /Filter /DCTDecode /Width ' + LOGO_W + ' /Height ' + LOGO_H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length ' + logo.length + ' >>\nstream\n'); parts.push(logo); len += logo.length; push('\nendstream\nendobj\n'); }
+  const xr = logo ? ' /XObject << /Im1 5 0 R >>' : '';
+  pages.forEach((p, i) => { const st = p.join('\n'); add((base + i * 2) + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>' + xr + ' >> /Contents ' + (base + i * 2 + 1) + ' 0 R >>\nendobj'); add((base + i * 2 + 1) + ' 0 obj\n<< /Length ' + st.length + ' >>\nstream\n' + st + '\nendstream\nendobj'); });
+  const xref = len; const count = offs.length + 1;
+  push('xref\n0 ' + count + '\n0000000000 65535 f \n' + offs.map(o2 => '0000000000'.slice(o2.toString().length) + o2 + ' 00000 n \n').join('') + 'trailer\n<< /Size ' + count + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  const bytes = new Uint8Array(len); let bp = 0; for (const part of parts) { if (typeof part === 'string') { for (let i = 0; i < part.length; i++) { const c = part.charCodeAt(i); bytes[bp++] = c < 256 ? c : 63; } } else { bytes.set(part, bp); bp += part.length; } }
+  return new Blob([bytes], { type: 'application/pdf' });
+}
+async function pdfOrder() { const o = finish(); if (!o) return; makePdf(o, await loadLogo()); $('pdfview').classList.add('show'); }
+function newOrder() {
+  if (order.items.some(it => it.name.trim())) finish();
+  order = { id: uid(), client: '', items: [{ name: '', qty: '' }] }; $('client').value = ''; renderHeader(); renderRows(0);
+}
+function renderHist() {
+  const h = $('hist'); h.innerHTML = orders.length ? orders.map((o, i) => `<div><b>${esc(o.client)}</b>${o.phone ? `<span class="ph">${esc(o.phone)}</span>` : ''}<span>${esc(o.date)} · ${o.items.length} ${t('artCount')}</span><span class="btns"><button class="sm" onclick="repeatOrder(${i})">${esc(t('repeat'))}</button><button class="sm" onclick="removeOrder(${i})" style="color:var(--red)">✕ ${esc(t('remove'))}</button></span></div>`).join('') : `<div class="empty">${esc(t('noHistory'))}</div>`;
+}
+function removeOrder(i) { if (!confirm(t('confirmRemove'))) return; orders.splice(i, 1); set(K.orders, orders); renderHist(); }
+function repeatOrder(i) { const o = orders[i]; order = { id: uid(), client: o.client, items: o.items.map(it => ({ name: it.name, qty: it.qty })) }; $('client').value = o.client; renderRows(); toast(t('loaded')); }
+/* ---------- settings ---------- */
+function openSettings() { $('settings').classList.add('show'); $('waNum').value = get(K.wa, ''); renderChips(); }
+function closeSettings() { $('settings').classList.remove('show'); }
+function saveWa() { set(K.wa, $('waNum').value.replace(/\D/g, '')); }
+function renderChips() {
+  $('chipsClients').innerHTML = clients.map(c => `<span>${esc(c)}<i onclick="delClient(${attr(c)})">×</i></span>`).join('') || `<span class="empty" style="background:none;padding:0">${esc(t('noClientsChip'))}</span>`;
+  const f = norm($('fArt').value); $('chipsArts').innerHTML = arts.filter(a => !f || norm(a).includes(f)).map(a => `<span>${esc(a)}<i onclick="delArt(${attr(a)})">×</i></span>`).join('');
+}
+function delClient(c) { clients = clients.filter(x => x !== c); set(K.clients, clients); renderChips(); }
+function delArt(a) { arts = arts.filter(x => x !== a); set(K.arts, arts); renderChips(); }
+function setLang(l) { localStorage.setItem('pv_lang', l); location.reload(); }
+function resetArticles() { arts = DEFAULT_ARTS[LANG].slice(); set(K.arts, arts); renderChips(); }
+let toastT; function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800); }
+/* ---------- boot ---------- */
+$('settings').addEventListener('click', e => { if (e.target === $('settings')) closeSettings(); });
+$('pdfview').addEventListener('click', e => { if (e.target === $('pdfview')) closePdf(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+(function markLang() { const on = 'outline:2px solid var(--green);outline-offset:1px'; if (LANG === 'es') $('btnEs').style.cssText = on; else $('btnEn').style.cssText = on; })();
+renderHeader(); renderRows(); renderHist();
+</script>
+</body></html>
