@@ -13,7 +13,7 @@
   :root { --ink:#1B1F1A; --muted:#6B7169; --line:#D9DED6; --bg:#F3F6F1; --card:#FFFFFF; --green:#134A20; --green-2:#E4EFE3; --orange:#F28C28; --wa:#25D366; --red:#C0392B; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
-  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.35; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.35; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   input, button { font: inherit; font-size: 17px; }
   input { width: 100%; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
   input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-2); }
@@ -32,13 +32,6 @@
   .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; position: relative; }
   .card h2 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
   .card h2 button { font-size: 13px; padding: 5px 10px; }
-  .cinfo { margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--line); }
-  .cinfo .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cinfo label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-  .cinfo input { padding: 9px 10px; font-size: 15px; }
-  .cinfo .cbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .cinfo .cbtns button { font-size: 13px; padding: 7px 10px; }
-  .cinfo .cbtns button.wa { background: var(--wa); border-color: var(--wa); color: #fff; }
   .hist div span.ph { color: var(--green); font-weight: 600; }
 
   .rows { display: flex; flex-direction: column; gap: 8px; }
@@ -52,6 +45,19 @@
   .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
   button.done { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 17px; background: var(--green); border-color: var(--green); color: #fff; }
   .hist b.ok { color: var(--green); margin-right: 4px; }
+  /* client access: list button + sheet, recent chips */
+  .crow { display: flex; gap: 8px; align-items: stretch; }
+  .crow input { flex: 1; }
+  .crow button { white-space: nowrap; background: var(--card); padding: 9px 12px; font-size: 14px; }
+  .clist { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .clist div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 8px; border-bottom: 1px solid #EEF1EC; cursor: pointer; font-size: 16px; }
+  .clist div:active { background: var(--green-2); }
+  .clist div span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .clist .none { color: var(--muted); cursor: default; }
+  .chips-r { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 0; -webkit-overflow-scrolling: touch; }
+  .chips-r button { flex: 0 0 auto; font-size: 14px; padding: 7px 12px; border-radius: 999px; background: var(--green-2); border-color: var(--green-2); color: var(--ink); font-weight: 600; }
+  .chips-r .lbl { flex: 0 0 auto; align-self: center; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding-right: 4px; }
+  button.wa { background: var(--wa); border-color: var(--wa); color: #fff; }
   .empty { font-size: 15px; color: var(--muted); padding: 8px 0; }
   .pop { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: #fff; border: 1.5px solid var(--ink); border-radius: 12px; margin-top: 4px; max-height: 240px; overflow: auto; box-shadow: 0 12px 28px rgba(27,31,26,.18); display: none; }
   .pop.show { display: block; }
@@ -60,11 +66,6 @@
   .pop div.on, .pop div:active { background: var(--green-2); }
   .pop div.new { color: var(--green); font-weight: 700; }
   .pop div.none { color: var(--muted); cursor: default; }
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--ink); padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .bar button { width: 100%; font-size: 16px; padding: 13px 6px; }
-  .bar button.print { background: var(--ink); color: #fff; border-color: #fff; }
-  .bar button.pdf { background: #fff; color: var(--ink); border-color: #fff; }
-  .bar button.wa { background: var(--wa); color: #fff; border-color: var(--wa); }
   .hist { display: flex; flex-direction: column; gap: 6px; }
   .hist div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 14px; }
   .hist div .btns { display: flex; gap: 6px; margin-left: auto; }
@@ -78,7 +79,22 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; padding: 4px 0; }
   .chips span { display: inline-flex; align-items: center; gap: 6px; background: var(--green-2); border-radius: 999px; padding: 5px 6px 5px 10px; font-size: 14px; }
   .chips span i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
-  #toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
+  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .hist { display: flex; flex-direction: column; gap: 6px; }
+  .hist div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .hist div .btns { display: flex; gap: 6px; margin-left: auto; }
+  .hist div span { color: var(--muted); }
+  details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  .sheet { position: fixed; inset: 0; background: rgba(27,31,26,.5); z-index: 40; display: none; align-items: flex-end; }
+  .sheet.show { display: flex; }
+  .sheet .panel { background: #fff; width: 100%; max-height: 88vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .sheet h3 { font-size: 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .sheet label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; padding: 4px 0; }
+  .chips span { display: inline-flex; align-items: center; gap: 6px; background: var(--green-2); border-radius: 999px; padding: 5px 6px 5px 10px; font-size: 14px; }
+  .chips span i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
+  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .tip { font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
   .pdfview { position: fixed; inset: 0; background: rgba(27,31,26,.7); z-index: 45; display: none; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); }
@@ -97,44 +113,35 @@
 
   <div class="card" style="position:relative">
     <h2 id="lClient">Client</h2>
-    <input id="client" autocomplete="off" autocapitalize="words" placeholder="Client name" oninput="suggestClient()" onfocus="suggestClient()" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'client')">
+    <div class="crow"><input id="client" autocomplete="off" autocapitalize="words" placeholder="Client name" oninput="suggestClient()" onfocus="suggestClient()" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'client')"><button id="btnClist" onclick="openClients()">Clientes</button></div>
     <div class="pop" id="popClient"></div>
-    <div class="cinfo" id="cinfo">
-      <div class="g2">
-        <div><label id="lPhone">WhatsApp</label><input id="cPhone" inputmode="tel" placeholder="Client's WhatsApp number" oninput="saveClientInfo()"></div>
-        <div><label id="lNote">Note</label><input id="cNote" placeholder="e.g. no cebolla los martes · portal 2º B" oninput="saveClientInfo()"></div>
+    <div class="chips-r" id="recentChips"></div>
       </div>
-      <div class="cbtns"><button class="sm" id="btnUsualLoad" onclick="loadUsual()">Usual order</button><button class="sm" id="btnUsualSave" onclick="saveUsual()">Save as usual order</button></div>
-    </div>
-  </div>
 
   <div class="card">
-    <h2><span id="lItems">Items</span> <button class="sm" id="btnAdd" onclick="addRow()">+ Add</button></h2>
+    <h2><span id="lItems">Items</span> <button class="sm" id="btnAdd" onclick="addRow()">Next item</button></h2>
     <div class="cols" id="cols"><span>Item</span><span>Unit</span><span>Weight</span><span></span></div>
     <div class="rows" id="rows"></div>
     <div class="hint" id="hint"></div>
-    <button class="done" id="btnDone" onclick="doneOrder()">Hecho ✓ siguiente cliente</button>
+    <button class="done" id="btnDone" onclick="printClient()">Imprimir este cliente</button>
   </div>
 
   <details class="card">
-    <summary id="lHist">Previous orders</summary>
+    <summary id="lHist"><span id="lHistT">Previous orders</span></summary>
     <div class="hist" id="hist" style="margin-top:8px"></div>
   </details>
-  <div class="tip" id="tip"></div>
 </div>
 
-<div class="bar">
-  <button class="print" id="btnPrint" onclick="printOrder()">Print</button>
-  <button class="pdf" id="btnPdf" onclick="pdfOrder()">PDF</button>
-  <button class="wa" id="btnWa" onclick="waOrder()">WhatsApp</button>
-</div>
 
+<div class="sheet" id="clientsSheet"><div class="panel">
+  <h3><span id="lClientsTitle">Clientes</span> <button class="sm" id="btnCloseClients" onclick="closeClients()">Cerrar</button></h3>
+  <input id="cSearch" placeholder="Buscar cliente…" oninput="renderClientList()" style="margin-bottom:6px">
+  <div class="clist" id="clientList" style="max-height:60vh;overflow:auto"></div>
+</div></div>
 <div class="sheet" id="settings"><div class="panel">
   <h3><span id="lSettings">Settings</span> <button class="sm" id="btnClose" onclick="closeSettings()">Close</button></h3>
   <label>Idioma / Language</label>
   <div class="cbtns" style="display:flex;gap:6px"><button class="sm" id="btnEs" onclick="setLang('es')">Español</button><button class="sm" id="btnEn" onclick="setLang('en')">English</button></div>
-  <label id="lWa">WhatsApp number to send orders</label>
-  <input id="waNum" inputmode="tel" placeholder="+34 600 000 000" oninput="saveWa()">
   <label id="lClients">Saved clients (tap × to delete)</label>
   <div class="chips" id="chipsClients"></div>
   <label><span id="lArts">Saved items (tap × to delete)</span> · <button class="sm" id="btnRestore" onclick="resetArticles()">Restore list</button></label>
@@ -142,7 +149,6 @@
   <div class="chips" id="chipsArts"></div>
 </div></div>
 
-<div class="pdfview" id="pdfview"><div class="frame"><iframe id="pdfFrame" title="PDF"></iframe></div><div class="acts"><button id="btnShare" class="primary" onclick="sharePdf()">Share / Save</button><button id="btnOpen" onclick="openPdf()">Open</button><button onclick="closePdf()">✕</button></div></div>
 <div id="toast"></div>
 
 <script>
@@ -150,8 +156,8 @@
 const COMPANY = 'Alrai';
 const LANG = localStorage.getItem('pv_lang') === 'en' ? 'en' : 'es';
 const T = {
-  en: { client: 'Client', clientPh: 'Client name', items: 'Items', add: '+ Add', item: 'Item', unit: 'Unit', weight: 'Weight', itemPh: 'Type an item…', weightHint: 'The weight column stays blank: the warehouse fills it in when weighing.', weightTitle: 'Filled in at the warehouse', settings: 'Settings', new: 'New', print: 'Print', history: 'Previous orders', noHistory: 'No orders yet', repeat: 'Repeat', remove: 'Remove', confirmRemove: 'Remove this order from the list?', artCount: 'items', phoneLbl: 'WhatsApp', phonePh: 'Client\'s WhatsApp number', noteLbl: 'Note', notePh: 'e.g. no onions on Tuesdays · door 2nd B', usualLoad: 'Usual order', usualSave: 'Save as usual order', done: 'Done ✓ next client', doneMsg: 'Order saved as done', doneLbl: 'Done', usualSaved: 'Usual order saved for this client', usualNone: 'This client has no usual order yet — add items and press Save', needClient: 'Type the client name first', reminder: 'Reminder', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Add the client\'s WhatsApp number first (in the WhatsApp field)',  addClient: q => `+ Add client "${q}"`, addItem: q => `+ Add "${q}"`, noClients: 'No clients saved yet', noResults: 'No results', savedArt: 'Item saved: ', savedClient: 'Client saved: ', addOne: 'Add at least one item', loaded: 'Order loaded as new', waLabel: 'WhatsApp number to send orders', clientsList: 'Saved clients (tap × to delete)', artsList: 'Saved items (tap × to delete)', restore: 'Restore list', searchArt: 'Search item…', close: 'Close', noClientsChip: 'No clients', waPrompt: 'WhatsApp number to send orders (with country code, e.g. 34600000000):', pdfDone: 'PDF created', share: 'Share / Save', open: 'Open', tip: 'PDF shows the file (save or print from there). WhatsApp sends the PDF file — choose WhatsApp in the share sheet. Print opens the PDF for printing.', waTextNote: 'Order attached as PDF', order: 'ORDER', date: 'Date', clientLbl: 'Client', received: 'Received', delivered: 'Delivered', waWeight: 'Weight: filled in at the warehouse when weighing.', ud: 'unit', file: 'Order' },
-  es: { client: 'Cliente', clientPh: 'Nombre del cliente', items: 'Artículos', add: '+ Añadir', item: 'Artículo', unit: 'Unidad', weight: 'Peso', itemPh: 'Escribe un artículo…', weightHint: 'El peso se deja en blanco: lo completa el almacén al pesar.', weightTitle: 'Lo completa el almacén', settings: 'Ajustes', new: 'Nuevo', print: 'Imprimir', history: 'Pedidos anteriores', noHistory: 'Todavía no hay pedidos', repeat: 'Repetir', remove: 'Eliminar', confirmRemove: '¿Eliminar este pedido de la lista?', artCount: 'art.', phoneLbl: 'WhatsApp', phonePh: 'WhatsApp del cliente', noteLbl: 'Nota', notePh: 'ej. sin cebolla los martes · portal 2º B', usualLoad: 'Pedido habitual', usualSave: 'Guardar como habitual', done: 'Hecho ✓ siguiente cliente', doneMsg: 'Pedido guardado como hecho', doneLbl: 'Hecho', usualSaved: 'Pedido habitual guardado para este cliente', usualNone: 'Este cliente aún no tiene pedido habitual — añade artículos y pulsa Guardar', needClient: 'Escribe primero el nombre del cliente', reminder: 'Recordatorio', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Añade antes el WhatsApp del cliente (campo WhatsApp)',  addClient: q => `+ Añadir cliente «${q}»`, addItem: q => `+ Añadir «${q}»`, noClients: 'Sin clientes guardados todavía', noResults: 'Sin resultados', savedArt: 'Artículo guardado: ', savedClient: 'Cliente guardado: ', addOne: 'Añade al menos un artículo', loaded: 'Pedido cargado como nuevo', waLabel: 'Número de WhatsApp para enviar los pedidos', clientsList: 'Clientes guardados (toca × para borrar)', artsList: 'Artículos guardados (toca × para borrar)', restore: 'Restaurar lista', searchArt: 'Buscar artículo…', close: 'Cerrar', noClientsChip: 'Sin clientes', waPrompt: 'Número de WhatsApp para enviar los pedidos (con prefijo de país, ej. 34600000000):', pdfDone: 'PDF generado', share: 'Compartir / Guardar', open: 'Abrir', tip: 'PDF muestra el archivo (guarda o imprime desde ahí). WhatsApp envía el PDF — elige WhatsApp en el menú compartir. Imprimir abre el PDF para imprimir.', waTextNote: 'Pedido adjunto en PDF', order: 'PEDIDO', date: 'Fecha', clientLbl: 'Cliente', received: 'Recibido', delivered: 'Entregado', waWeight: 'Peso: se completa en el almacén al pesar.', ud: 'ud', file: 'Pedido' }
+  en: { client: 'Client', clientPh: 'Client name', items: 'Items', add: 'Next item', item: 'Item', unit: 'Unit', weight: 'Weight', itemPh: 'Type an item…', weightHint: 'The weight column stays blank: the warehouse fills it in when weighing.', weightTitle: 'Filled in at the warehouse', settings: 'Settings', new: 'New', print: 'Print', history: 'Previous orders', noHistory: 'No orders yet', repeat: 'Repeat', remove: 'Remove', confirmRemove: 'Remove this order from the list?', artCount: 'items', printAll: 'Print all (page per client)', printFlow: 'Print all together', printNone: 'No orders yet to print', waAll: 'WhatsApp all', waAllHead: 'ORDERS',  clientsTitle: 'Clients', searchClient: 'Search client…', recent: 'Recent', ordersWord: n => n + (n === 1 ? ' order' : ' orders'), noClientsList: 'No clients yet', phoneLbl: 'WhatsApp', phonePh: 'Client\'s WhatsApp number', noteLbl: 'Note', notePh: 'e.g. no onions on Tuesdays · door 2nd B', usualLoad: 'Usual order', usualSave: 'Save as usual order', done: 'Print this client', doneMsg: 'Order saved as done', doneLbl: 'Printed', usualSaved: 'Usual order saved for this client', usualNone: 'This client has no usual order yet — add items and press Save', needClient: 'Type the client name first', reminder: 'Reminder', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Add the client\'s WhatsApp number first (in the WhatsApp field)',  addClient: q => `+ Add client "${q}"`, addItem: q => `+ Add "${q}"`, noClients: 'No clients saved yet', noResults: 'No results', savedArt: 'Item saved: ', savedClient: 'Client saved: ', addOne: 'Add at least one item', loaded: 'Order loaded as new', waLabel: 'WhatsApp number to send orders', clientsList: 'Saved clients (tap × to delete)', artsList: 'Saved items (tap × to delete)', restore: 'Restore list', searchArt: 'Search item…', close: 'Close', noClientsChip: 'No clients', waPrompt: 'WhatsApp number to send orders (with country code, e.g. 34600000000):', pdfDone: 'PDF created', share: 'Share / Save', open: 'Open', tip: 'PDF shows the file. WhatsApp opens the chat with the shop number and the order text ready to send. Print opens the PDF for printing.', waTip: 'Chat opened with the order text — press Send. The PDF was saved too (Files › Downloads).', waAllTip: 'Chat opened with all of today\'s orders — press Send.',  waTextNote: 'Order attached as PDF', order: 'ORDER', date: 'Date', clientLbl: 'Client', received: 'Received', delivered: 'Delivered', waWeight: 'Weight: filled in at the warehouse when weighing.', ud: 'unit', file: 'Order' },
+  es: { client: 'Cliente', clientPh: 'Nombre del cliente', items: 'Artículos', add: 'Siguiente artículo', item: 'Artículo', unit: 'Unidad', weight: 'Peso', itemPh: 'Escribe un artículo…', weightHint: 'El peso se deja en blanco: lo completa el almacén al pesar.', weightTitle: 'Lo completa el almacén', settings: 'Ajustes', new: 'Nuevo', print: 'Imprimir', history: 'Pedidos anteriores', noHistory: 'Todavía no hay pedidos', repeat: 'Repetir', remove: 'Eliminar', confirmRemove: '¿Eliminar este pedido de la lista?', artCount: 'art.', printAll: 'Imprimir todos (1 pág. por cliente)', printFlow: 'Imprimir todos juntos', printNone: 'Todavía no hay pedidos para imprimir', waAll: 'WhatsApp todos', waAllHead: 'PEDIDOS',  clientsTitle: 'Clients', searchClient: 'Search client…', recent: 'Recent', ordersWord: n => n + (n === 1 ? ' order' : ' orders'), noClientsList: 'No clients yet', clientsTitle: 'Clientes', searchClient: 'Buscar cliente…', recent: 'Recientes', ordersWord: n => n + (n === 1 ? ' pedido' : ' pedidos'), noClientsList: 'Todavía no hay clientes', phoneLbl: 'WhatsApp', phonePh: 'WhatsApp del cliente', noteLbl: 'Nota', notePh: 'ej. sin cebolla los martes · portal 2º B', usualLoad: 'Pedido habitual', usualSave: 'Guardar como habitual', done: 'Imprimir este cliente', doneMsg: 'Pedido guardado como hecho', doneLbl: 'Impreso', usualSaved: 'Pedido habitual guardado para este cliente', usualNone: 'Este cliente aún no tiene pedido habitual — añade artículos y pulsa Guardar', needClient: 'Escribe primero el nombre del cliente', reminder: 'Recordatorio', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Añade antes el WhatsApp del cliente (campo WhatsApp)',  addClient: q => `+ Añadir cliente «${q}»`, addItem: q => `+ Añadir «${q}»`, noClients: 'Sin clientes guardados todavía', noResults: 'Sin resultados', savedArt: 'Artículo guardado: ', savedClient: 'Cliente guardado: ', addOne: 'Añade al menos un artículo', loaded: 'Pedido cargado como nuevo', waLabel: 'Número de WhatsApp para enviar los pedidos', clientsList: 'Clientes guardados (toca × para borrar)', artsList: 'Artículos guardados (toca × para borrar)', restore: 'Restaurar lista', searchArt: 'Buscar artículo…', close: 'Cerrar', noClientsChip: 'Sin clientes', waPrompt: 'Número de WhatsApp para enviar los pedidos (con prefijo de país, ej. 34600000000):', pdfDone: 'PDF generado', share: 'Compartir / Guardar', open: 'Abrir', tip: 'PDF muestra el archivo. WhatsApp abre el chat con el número de la tienda y el texto del pedido listo para enviar. Imprimir abre el PDF para imprimir.', waTip: 'Chat abierto con el texto del pedido — pulsa Enviar. El PDF también se ha guardado (Archivos › Descargas).', waAllTip: 'Chat abierto con todos los pedidos de hoy — pulsa Enviar.',  waTextNote: 'Pedido adjunto en PDF', order: 'PEDIDO', date: 'Fecha', clientLbl: 'Cliente', received: 'Recibido', delivered: 'Entregado', waWeight: 'Peso: se completa en el almacén al pesar.', ud: 'ud', file: 'Pedido' }
 };
 const t = (k, vars) => { let s = T[LANG][k]; if (typeof s === 'function') s = s(vars && vars.q); return s; };
 const DEFAULT_ARTS = {
@@ -170,14 +176,6 @@ const info = () => get(K.info, {});
 const ckey = name => norm(name);
 const clientRec = name => { const m = info(); const k = ckey(name); return m[k] || { phone: '', note: '', usual: [] }; };
 function setClientRec(name, patch) { if (!name) return; const m = info(); const k = ckey(name); m[k] = Object.assign({}, m[k] || { phone: '', note: '', usual: [] }, patch); set(K.info, m); }
-function renderClientInfo() {
-  const name = $('client').value.trim(); const r = clientRec(name);
-  $('cPhone').value = r.phone || ''; $('cNote').value = r.note || '';
-  $('btnUsualLoad').textContent = t('usualLoad') + (r.usual && r.usual.length ? ' (' + r.usual.length + ')' : '');
-}
-function saveClientInfo() { const name = $('client').value.trim(); if (!name) return; setClientRec(name, { phone: $('cPhone').value.trim(), note: $('cNote').value.trim() }); }
-function loadUsual() { const name = $('client').value.trim(); const r = clientRec(name); if (!name) { toast(t('needClient')); return; } if (!r.usual || !r.usual.length) { toast(t('usualNone')); return; } order = { id: uid(), client: name, items: r.usual.map(it => ({ name: it.name, qty: it.qty })) }; renderRows(); toast(t('loaded')); }
-function saveUsual() { const items = currentOrder().items; const name = $('client').value.trim(); if (!name) { toast(t('needClient')); return; } if (!items.length) { toast(t('addOne')); return; } setClientRec(name, { usual: items }); renderClientInfo(); toast(t('usualSaved')); }
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
@@ -198,10 +196,9 @@ const today = () => new Date().toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-
   $('lClient').textContent = t('client'); $('client').placeholder = t('clientPh'); $('lItems').textContent = t('items'); $('btnAdd').textContent = t('add');
   $('cols').children[0].textContent = t('item'); $('cols').children[1].textContent = t('unit'); $('cols').children[2].textContent = t('weight');
   $('hint').textContent = t('weightHint'); $('btnDone').textContent = t('done');
-  $('lPhone').textContent = t('phoneLbl'); $('cPhone').placeholder = t('phonePh'); $('lNote').textContent = t('noteLbl'); $('cNote').placeholder = t('notePh'); $('btnUsualLoad').textContent = t('usualLoad'); $('btnUsualSave').textContent = t('usualSave');
-  $('btnSettings').textContent = t('settings'); $('btnNew').textContent = t('new'); $('btnPrint').textContent = t('print'); $('lHist').textContent = t('history');
-  $('tip').textContent = t('tip'); $('btnShare').textContent = t('share'); $('btnOpen').textContent = t('open');
-  $('lSettings').textContent = t('settings'); $('btnClose').textContent = t('close'); $('lWa').textContent = t('waLabel'); $('lClients').textContent = t('clientsList'); $('lArts').textContent = t('artsList'); $('btnRestore').textContent = t('restore'); $('fArt').placeholder = t('searchArt');
+  $('btnClist').textContent = t('clientsTitle'); $('lClientsTitle').textContent = t('clientsTitle'); $('cSearch').placeholder = t('searchClient'); $('btnCloseClients').textContent = t('close');
+    $('btnSettings').textContent = t('settings'); $('btnNew').textContent = t('new'); $('lHistT').textContent = t('history'); 
+    $('lSettings').textContent = t('settings'); $('btnClose').textContent = t('close'); $('lClients').textContent = t('clientsList'); $('lArts').textContent = t('artsList'); $('btnRestore').textContent = t('restore'); $('fArt').placeholder = t('searchArt');
 })();
 
 /* ---------- order state ---------- */
@@ -223,7 +220,7 @@ function renderRows(focusIdx) {
 }
 function onArt(i, v) { order.items[i].name = v; suggestArt(i); }
 function commitArt(i) { const n = order.items[i].name.trim(); if (!n) return; if (arts.some(a => norm(a).startsWith(norm(n)))) return; if (!arts.some(a => norm(a) === norm(n))) { arts.push(n); arts.sort((a,b)=>a.localeCompare(b)); set(K.arts, arts); toast(t('savedArt') + n); } }
-function commitClient() { const n = $('client').value.trim(); order.client = n; renderClientInfo(); if (!n) return; if (clients.some(c => norm(c).startsWith(norm(n)))) return; if (!clients.some(c => norm(c) === norm(n))) { clients.push(n); clients.sort((a,b)=>a.localeCompare(b)); set(K.clients, clients); toast(t('savedClient') + n); } }
+function commitClient() { const n = $('client').value.trim(); order.client = n; if (!n) return; if (clients.some(c => norm(c).startsWith(norm(n)))) return; if (!clients.some(c => norm(c) === norm(n))) { clients.push(n); clients.sort((a,b)=>a.localeCompare(b)); set(K.clients, clients); toast(t('savedClient') + n); } }
 
 /* ---------- type-ahead (clients + items, by first letters) ---------- */
 let AC = { idx: 0 };
@@ -267,26 +264,15 @@ function finish() {
   if (!o.items.length) { toast(t('addOne')); return null; }
   commitClient(); o.client = $('client').value.trim() || '—';
   const ix = orders.findIndex(x => x.id === o.id); if (ix >= 0) orders[ix] = o; else orders.unshift(o);
-  orders = orders.slice(0, 500); set(K.orders, orders); renderHist(); return o;
+  orders = orders.slice(0, 500); set(K.orders, orders); renderHist(); renderRecent(); return o;
 }
-function printOrder() { const o = finish(); if (!o) return; loadLogo().then(lg => { makePdf(o, lg); openPdf(); }); }
-function waText(o) { return `*${COMPANY} — ${t('order')}*\n${t('date')}: ${o.date}\n${t('clientLbl')}: *${o.client}*${o.phone ? ' (' + o.phone + ')' : ''}${o.note ? '\n' + t('noteLbl') + ': ' + o.note : ''}\n\n${o.items.map(it => `• ${it.name} — ${it.qty || 0} ${t('ud')}`).join('\n')}\n\n_${t('waWeight')}_`; }
-function makePdf(o, lg) { PDF_FILE = new File([buildPdf(o, lg)], `${t('file')}-${o.date.replace(/\//g, '-')}-${o.client.replace(/[^\w\-]+/g, '')}.pdf`, { type: 'application/pdf' }); PDF_URL = URL.createObjectURL(PDF_FILE); $('pdfFrame').src = PDF_URL; return PDF_FILE; }
-async function waOrder() {
-  const o = finish(); if (!o) return;
-  const file = makePdf(o, await loadLogo());
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: waText(o) }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  let ph = get(K.wa, DEFAULT_WA); ph = ph.replace(/\D/g, '');
-  if (!ph) { const v = prompt(t('waPrompt')); if (!v) return; ph = v.replace(/\D/g, ''); set(K.wa, ph); $('waNum').value = ph; }
-  const a = document.createElement('a'); a.href = PDF_URL; a.download = file.name; a.click();
-  const note = waText(o) + '\n_(' + t('waTextNote') + ')';
-  open('https://wa.me/' + ph + '?text=' + encodeURIComponent(note), '_blank');
-}
+function printOne(i) { loadLogo().then(lg => { const o = orders[i]; PDF_FILE = new File([buildPdf(o, lg)], t('file') + '-' + o.date.replace(/\//g, '-') + '-' + o.client.replace(/[^\w\-]+/g, '') + '.pdf', { type: 'application/pdf' }); PDF_URL = URL.createObjectURL(PDF_FILE); openPdf(); }); }
 function openPdf() { if (PDF_URL) window.open(PDF_URL, '_blank'); }
-function closePdf() { $('pdfview').classList.remove('show'); }
-async function sharePdf() { if (!PDF_FILE) return; if (navigator.canShare && navigator.canShare({ files: [PDF_FILE] })) { try { await navigator.share({ files: [PDF_FILE] }); } catch (e) {} } else { const a = document.createElement('a'); a.href = PDF_URL; a.download = PDF_FILE.name; a.click(); } }
+function makePdf(o, lg) { PDF_FILE = new File([buildPdf(o, lg)], `${t('file')}-${o.date.replace(/\//g, '-')}-${o.client.replace(/[^\w\-]+/g, '')}.pdf`, { type: 'application/pdf' }); PDF_URL = URL.createObjectURL(PDF_FILE); return PDF_FILE; }
 /* minimal PDF writer (Helvetica, WinAnsi) — no libraries */
-function buildPdf(o, logo) {
+function buildPdf(o, logo) { return assemble(drawOrder(o), logo); }
+function drawOrder(o) {
+  const logo = LOGO; /* the header draws the logo when its bytes are loaded */
   /* A4 landscape, two big column groups (Item | Unit | Weight) — all three columns equally wide */
   const W = 842, H = 595; const pages = []; let ops = [], y = 0;
   const escp = s2 => s2.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
@@ -307,8 +293,8 @@ function buildPdf(o, logo) {
     text(W - M, H - 58, 14, t('date') + ': ' + o.date, false, true);
     for (let g = 0; g < 2; g++) { const gx = colX(g);
       text(gx, TOP, 15, t('item').toUpperCase(), true);
-      text(gx + CW * 2 - 8, TOP, 15, t('unit').toUpperCase(), true, true);
-      text(gx + CW * 2 + 4, TOP, 15, t('weight').toUpperCase(), true);
+      text(gx + CW * 2 - 14, TOP, 15, t('unit').toUpperCase(), true, true);
+      text(gx + CW * 2 + 8, TOP, 15, t('weight').toUpperCase(), true);
       line(gx, TOP - 6, gx + GW, TOP - 6); }
   };
   for (let p0 = 0; p0 < Math.max(o.items.length, 1); p0 += PER * 2) {
@@ -324,6 +310,10 @@ function buildPdf(o, logo) {
     });
   }
   pages.push(ops);
+  return pages;
+}
+function assemble(pages, logo) {
+  const W = 842, H = 595; /* A4 landscape */
   const parts = []; let len = 0; const offs = []; const push = s => { parts.push(s); len += s.length; };
   const add = s => { offs.push(len); push(s); push('\n'); };
   push('%PDF-1.4\n');
@@ -340,35 +330,43 @@ function buildPdf(o, logo) {
   const bytes = new Uint8Array(len); let bp = 0; for (const part of parts) { if (typeof part === 'string') { for (let i = 0; i < part.length; i++) { const c = part.charCodeAt(i); bytes[bp++] = c < 256 ? c : 63; } } else { bytes.set(part, bp); bp += part.length; } }
   return new Blob([bytes], { type: 'application/pdf' });
 }
-async function pdfOrder() { const o = finish(); if (!o) return; makePdf(o, await loadLogo()); $('pdfview').classList.add('show'); }
 function newOrder() {
   if (order.items.some(it => it.name.trim())) finish();
-  order = { id: uid(), client: '', done: false, items: [{ name: '', qty: '' }] }; $('client').value = ''; renderClientInfo(); renderHeader(); renderRows(0);
+  order = { id: uid(), client: '', done: false, items: [{ name: '', qty: '' }] }; $('client').value = ''; renderHeader(); renderRows(0);
 }
-function doneOrder() { order.done = true; const o = finish(); if (!o) return; newOrder(); $('client').focus(); toast(t('doneMsg')); }
+function printClient() { order.done = true; const o = finish(); if (!o) return; makePdf(o, LOGO); openPdf(); newOrder(); $('client').focus(); }
 function renderHist() {
-  const h = $('hist'); h.innerHTML = orders.length ? orders.map((o, i) => `<div><b>${esc(o.client)}</b>${o.done ? `<b class="ok" title="${esc(t('doneLbl'))}">✓</b>` : ''}${o.phone ? `<span class="ph">${esc(o.phone)}</span>` : ''}<span>${esc(o.date)} · ${o.items.length} ${t('artCount')}</span><span class="btns"><button class="sm" onclick="repeatOrder(${i})">${esc(t('repeat'))}</button><button class="sm" onclick="removeOrder(${i})" style="color:var(--red)">✕ ${esc(t('remove'))}</button></span></div>`).join('') : `<div class="empty">${esc(t('noHistory'))}</div>`;
+  const h = $('hist'); h.innerHTML = orders.length ? orders.map((o, i) => `<div><b>${esc(o.client)}</b>${o.done ? `<b class="ok" title="${esc(t('doneLbl'))}">✓</b>` : ''}${o.phone ? `<span class="ph">${esc(o.phone)}</span>` : ''}<span>${esc(o.date)} · ${o.items.length} ${t('artCount')}</span><span class="btns"><button class="sm" onclick="printOne(${i})" title="PDF">PDF</button><button class="sm" onclick="repeatOrder(${i})">${esc(t('repeat'))}</button><button class="sm" onclick="removeOrder(${i})" style="color:var(--red)">✕ ${esc(t('remove'))}</button></span></div>`).join('') : `<div class="empty">${esc(t('noHistory'))}</div>`;
 }
 function removeOrder(i) { if (!confirm(t('confirmRemove'))) return; orders.splice(i, 1); set(K.orders, orders); renderHist(); }
-function repeatOrder(i) { const o = orders[i]; order = { id: uid(), client: o.client, done: false, items: o.items.map(it => ({ name: it.name, qty: it.qty })) }; $('client').value = o.client; renderClientInfo(); renderRows(); toast(t('loaded')); }
+function repeatOrder(i) { const o = orders[i]; order = { id: uid(), client: o.client, done: false, items: o.items.map(it => ({ name: it.name, qty: it.qty })) }; $('client').value = o.client; renderRows(); toast(t('loaded')); }
 /* ---------- settings ---------- */
-function openSettings() { $('settings').classList.add('show'); $('waNum').value = get(K.wa, DEFAULT_WA); renderChips(); }
+function openSettings() { $('settings').classList.add('show'); renderChips(); }
 function closeSettings() { $('settings').classList.remove('show'); }
-function saveWa() { set(K.wa, $('waNum').value.replace(/\D/g, '')); }
 function renderChips() {
   $('chipsClients').innerHTML = clients.map(c => `<span>${esc(c)}<i onclick="delClient(${attr(c)})">×</i></span>`).join('') || `<span class="empty" style="background:none;padding:0">${esc(t('noClientsChip'))}</span>`;
   const f = norm($('fArt').value); $('chipsArts').innerHTML = arts.filter(a => !f || norm(a).includes(f)).map(a => `<span>${esc(a)}<i onclick="delArt(${attr(a)})">×</i></span>`).join('');
 }
-function delClient(c) { clients = clients.filter(x => x !== c); set(K.clients, clients); const m = info(); delete m[ckey(c)]; set(K.info, m); if ($('client').value.trim() === c) renderClientInfo(); renderChips(); }
+function delClient(c) { clients = clients.filter(x => x !== c); set(K.clients, clients); const m = info(); delete m[ckey(c)]; set(K.info, m); if ($('client').value.trim() === c) renderChips(); }
 function delArt(a) { arts = arts.filter(x => x !== a); set(K.arts, arts); renderChips(); }
 function setLang(l) { localStorage.setItem('pv_lang', l); location.reload(); }
 function resetArticles() { arts = DEFAULT_ARTS[LANG].slice(); set(K.arts, arts); renderChips(); }
 let toastT; function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800); }
 /* ---------- boot ---------- */
 $('settings').addEventListener('click', e => { if (e.target === $('settings')) closeSettings(); });
-$('pdfview').addEventListener('click', e => { if (e.target === $('pdfview')) closePdf(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 (function markLang() { const on = 'outline:2px solid var(--green);outline-offset:1px'; if (LANG === 'es') $('btnEs').style.cssText = on; else $('btnEn').style.cssText = on; })();
 renderHeader(); renderRows(); renderHist();
+
+/* ---------- client access: recent chips + full list with search ---------- */
+function recentClients() { const seen = []; orders.forEach(o => { const n = norm(o.client); if (o.client && o.client !== '—' && !seen.includes(n)) seen.push(n); }); return seen.map(n => clients.find(c => norm(c) === n)).filter(Boolean); }
+function renderRecent() { const rec = recentClients().slice(0, 8); const extra = clients.filter(c => !rec.includes(c)).slice(0, Math.max(0, 8 - rec.length)); const list = rec.concat(extra); $('recentChips').innerHTML = list.length ? '<span class="lbl">' + esc(t('recent')) + '</span>' + list.map(c => `<button onclick="pickFromList(${attr(c)})">${esc(c)}</button>`).join('') : ''; }
+function openClients() { $('cSearch').value = ''; renderClientList(); $('clientsSheet').classList.add('show'); }
+function closeClients() { $('clientsSheet').classList.remove('show'); }
+function renderClientList() { const q = norm($('cSearch').value.trim()); const list = clients.filter(c => !q || norm(c).includes(q)); $('clientList').innerHTML = list.map(c => { const os = orders.filter(o => norm(o.client) === norm(c)); return `<div onclick="pickFromList(${attr(c)})"><b>${esc(c)}</b><span>${os.length ? T[LANG].ordersWord(os.length) + (os[0].date ? ' · ' + os[0].date : '') : ''}</span></div>`; }).join('') || `<div class="none">${esc(t('noClientsList'))}</div>`; }
+function pickFromList(name) { $('client').value = name; commitClient(); closeClients(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.art').focus(); }
+$('clientsSheet').addEventListener('click', e => { if (e.target === $('clientsSheet')) closeClients(); });
+renderRecent();
+
 </script>
 </body></html>
