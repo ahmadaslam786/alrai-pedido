@@ -273,17 +273,16 @@ function makePdf(o, lg) { PDF_FILE = new File([buildPdf(o, lg)], `${t('file')}-$
 function buildPdf(o, logo) { return assemble(drawOrder(o), logo); }
 function drawOrder(o) {
   const logo = LOGO; /* the header draws the logo when its bytes are loaded */
-  /* A4 landscape, two big column groups (Item | Unit | Weight) — all three columns equally wide */
-  const W = 842, H = 595; const pages = []; let ops = [], y = 0;
+  /* A4 PORTRAIT (upright): one wide column group — Item | Unit | Weight equally wide, 18 pt text, ruled lines fill the page */
+  const W = 595, H = 842; const pages = []; let ops = [];
   const escp = s2 => s2.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
   const tw = (size, txt) => String(txt).length * size * 0.52;
   const text = (x, yy, size, txt, bold, right) => ops.push('BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + (right ? (x - tw(size, txt)).toFixed(1) : x) + ' ' + yy + ' Td (' + escp(txt) + ') Tj ET');
   const line = (x1, y1, x2, y2) => ops.push(x1 + ' ' + y1 + ' m ' + x2 + ' ' + y2 + ' l S');
   const box = (x, yy, w, h) => ops.push(x + ' ' + yy + ' ' + w + ' ' + h + ' re S');
-  const M = 40, GAP = 24, GW = (W - 2 * M - GAP) / 2, CW = GW / 3, ROW = 44, TOP = 432, BOTTOM = 36, PER = Math.floor((TOP - BOTTOM) / ROW);
+  const M = 40, GW = W - 2 * M, CW = GW / 3, ROW = 44, TOP = 700, BOTTOM = 40, PER = Math.floor((TOP - BOTTOM) / ROW);
   const FS = 18; /* item / unit text size */
   const fit = (n, maxW) => { n = String(n); let size = FS; if (n.length * size * 0.52 > maxW) size = 14; if (n.length * size * 0.52 > maxW) n = n.slice(0, Math.floor(maxW / (size * 0.52)) - 1) + '…'; return [n, size]; };
-  const colX = g => M + g * (GW + GAP);
   const header = () => {
     if (logo) { const lw = 104, lh = Math.round(lw * LOGO_H / LOGO_W) || 68; ops.push('q ' + lw + ' 0 0 ' + lh + ' ' + M + ' ' + (H - 40 - lh) + ' cm /Im1 Do Q'); }
     const tx = logo ? 160 : M;
@@ -291,33 +290,31 @@ function drawOrder(o) {
     if (o.phone) text(nx + String(o.client).length * 22 * 0.56 + 14, H - 66, 13, o.phone);
     if (o.note) text(nx, H - 88, 13, t('noteLbl') + ': ' + o.note);
     text(W - M, H - 58, 14, t('date') + ': ' + o.date, false, true);
-    for (let g = 0; g < 2; g++) { const gx = colX(g);
-      text(gx, TOP, 15, t('item').toUpperCase(), true);
-      text(gx + CW * 2 - 14, TOP, 15, t('unit').toUpperCase(), true, true);
-      text(gx + CW * 2 + 8, TOP, 15, t('weight').toUpperCase(), true);
-      line(gx, TOP - 6, gx + GW, TOP - 6); }
+    text(M, TOP, 15, t('item').toUpperCase(), true);
+    text(M + CW * 2 - 26, TOP, 15, t('unit').toUpperCase(), true, true);
+    text(M + CW * 2 + 10, TOP, 15, t('weight').toUpperCase(), true);
+    line(M, TOP - 6, M + GW, TOP - 6);
   };
-  for (let p0 = 0; p0 < Math.max(o.items.length, 1); p0 += PER * 2) {
+  for (let p0 = 0; p0 < Math.max(o.items.length, 1); p0 += PER) {
     if (p0 > 0) pages.push(ops);
     ops = []; header();
-    const chunk = o.items.slice(p0, p0 + PER * 2), half = Math.ceil(chunk.length / 2);
-    chunk.forEach((it, i) => {
-      const g = i < half ? 0 : 1, r = i < half ? i : i - half, gx = colX(g), yy = TOP - 34 - r * ROW;
-      const nm = fit(it.name, CW - 10);
-      text(gx, yy, nm[1], nm[0]);
-      text(gx + CW * 2 - 8, yy, FS, it.qty || '', false, true);
-      box(gx + CW * 2 + 2, yy - 8, CW - 6, 30);
+    const chunk = o.items.slice(p0, p0 + PER);
+    chunk.forEach((it, r) => {
+      const yy = TOP - 34 - r * ROW; const nm = fit(it.name, CW - 10);
+      text(M, yy, nm[1], nm[0]);
+      text(M + CW * 2 - 8, yy, FS, it.qty || '', false, true);
+      box(M + CW * 2 + 2, yy - 8, CW - 6, 30);
     });
     /* ruled lines for the empty rows — the sheet reads as a complete form and the page looks full */
     ops.push('0.78 0.81 0.76 RG 0.8 w');
-    for (let g = 0; g < 2; g++) { const used = Math.min(g === 0 ? half : chunk.length - half, PER); for (let r = used; r < PER; r++) { const yl = TOP - 34 - r * ROW - 12; line(colX(g), yl, colX(g) + GW, yl); } }
+    for (let r = chunk.length; r < PER; r++) { const yl = TOP - 34 - r * ROW - 12; line(M, yl, M + GW, yl); }
     ops.push('0 0 0 RG 1 w');
   }
   pages.push(ops);
   return pages;
 }
 function assemble(pages, logo) {
-  const W = 842, H = 595; /* A4 landscape */
+  const W = 595, H = 842; /* A4 portrait */
   const parts = []; let len = 0; const offs = []; const push = s => { parts.push(s); len += s.length; };
   const add = s => { offs.push(len); push(s); push('\n'); };
   push('%PDF-1.4\n');
