@@ -295,11 +295,15 @@ function drawOrder(o) {
     text(M + CW + 10, TOP, 15, t('item').toUpperCase(), true);
     text(M + CW * 2 + 10, TOP, 15, t('weight').toUpperCase(), true);
     line(M, TOP - 6, M + GW, TOP - 6);
-    line(M + CW + 4, TOP - 6, M + CW + 4, 44);
+    line(M + CW + 4, TOP - 6, M + CW + 4, TOP - 34 - (PER - 1) * ROW - 10);
   };
   for (let p0 = 0; p0 < Math.max(o.items.length, 1); p0 += PER) {
     if (p0 > 0) pages.push(ops);
     ops = []; header();
+    /* one ruled line under every row (items and empty rows alike) — like a ruled sheet */
+    ops.push('0.78 0.81 0.76 RG 0.8 w');
+    for (let r = 0; r < PER; r++) { const yl = TOP - 34 - r * ROW - 10; line(M, yl, M + GW, yl); }
+    ops.push('0 0 0 RG 1 w');
     const chunk = o.items.slice(p0, p0 + PER);
     chunk.forEach((it, r) => {
       const yy = TOP - 34 - r * ROW; const nm = fit(it.name, CW - 10);
@@ -307,10 +311,6 @@ function drawOrder(o) {
       text(M + CW + 10, yy, nm[1], nm[0]);
       box(M + CW * 2 + 2, yy - 9, CW - 6, BOXH);
     });
-    /* ruled lines for the empty rows — the sheet reads as a complete form and the page looks full */
-    ops.push('0.78 0.81 0.76 RG 0.8 w');
-    for (let r = chunk.length; r < PER; r++) { const yl = TOP - 34 - r * ROW - 9; line(M, yl, M + GW, yl); }
-    ops.push('0 0 0 RG 1 w');
   }
   pages.push(ops);
   return pages;
