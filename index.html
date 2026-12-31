@@ -35,13 +35,13 @@
   .hist div span.ph { color: var(--green); font-weight: 600; }
 
   .rows { display: flex; flex-direction: column; gap: 8px; }
-  .row { display: grid; grid-template-columns: 1fr 70px 58px 34px; gap: 6px; align-items: center; }
+  .row { display: grid; grid-template-columns: 70px 1fr 58px 34px; gap: 6px; align-items: center; }
   .row input.art { font-weight: 600; }
   .row input.qty { text-align: center; padding: 12px 4px; }
   .row .peso { height: 46px; border: 1.5px dashed #B9C1B7; border-radius: 10px; background: #FAFBF8; display: flex; align-items: center; justify-content: center; color: #A6ADA3; font-size: 14px; }
   .row .del { width: 34px; height: 40px; padding: 0; border-color: transparent; color: var(--red); font-size: 22px; line-height: 1; background: transparent; }
-  .cols { display: grid; grid-template-columns: 1fr 70px 58px 34px; gap: 6px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .cols span:nth-child(2), .cols span:nth-child(3) { text-align: center; }
+  .cols { display: grid; grid-template-columns: 70px 1fr 58px 34px; gap: 6px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .cols span:nth-child(1), .cols span:nth-child(3) { text-align: center; }
   .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
   button.done { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 17px; background: var(--green); border-color: var(--green); color: #fff; }
   button.add { display: block; width: 100%; margin-top: 10px; padding: 12px; font-size: 16px; background: var(--green-2); border-color: var(--green); color: var(--ink); font-weight: 700; }
@@ -121,7 +121,7 @@
 
   <div class="card">
     <h2><span id="lItems">Items</span></h2>
-    <div class="cols" id="cols"><span>Item</span><span>Unit</span><span>Weight</span><span></span></div>
+    <div class="cols" id="cols"><span>Unit</span><span>Item</span><span>Weight</span><span></span></div>
     <div class="rows" id="rows"></div>
     <button class="add" id="btnAdd" onclick="addRow()">Next item</button>
     <div class="hint" id="hint"></div>
@@ -158,8 +158,8 @@
 const COMPANY = 'Alrai';
 const LANG = localStorage.getItem('pv_lang') === 'en' ? 'en' : 'es';
 const T = {
-  en: { client: 'Client', clientPh: 'Client name', items: 'Items', add: 'Next item', item: 'Item', unit: 'Unit', weight: 'Weight', itemPh: 'Type an item…', weightHint: 'The weight column stays blank: the warehouse fills it in when weighing.', weightTitle: 'Filled in at the warehouse', settings: 'Settings', new: 'New', print: 'Print', history: 'Previous orders', noHistory: 'No orders yet', repeat: 'Repeat', remove: 'Remove', confirmRemove: 'Remove this order from the list?', artCount: 'items', printAll: 'Print all (page per client)', printFlow: 'Print all together', printNone: 'No orders yet to print', waAll: 'WhatsApp all', waAllHead: 'ORDERS',  clientsTitle: 'Clients', searchClient: 'Search client…', recent: 'Recent', ordersWord: n => n + (n === 1 ? ' order' : ' orders'), noClientsList: 'No clients yet', phoneLbl: 'WhatsApp', phonePh: 'Client\'s WhatsApp number', noteLbl: 'Note', notePh: 'e.g. no onions on Tuesdays · door 2nd B', usualLoad: 'Usual order', usualSave: 'Save as usual order', done: 'Print this client', doneMsg: 'Order saved as done', doneLbl: 'Printed', printTip: 'In the menu choose Print (or Save File)', usualSaved: 'Usual order saved for this client', usualNone: 'This client has no usual order yet — add items and press Save', needClient: 'Type the client name first', reminder: 'Reminder', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Add the client\'s WhatsApp number first (in the WhatsApp field)',  addClient: q => `+ Add client "${q}"`, addItem: q => `+ Add "${q}"`, noClients: 'No clients saved yet', noResults: 'No results', savedArt: 'Item saved: ', savedClient: 'Client saved: ', addOne: 'Add at least one item', loaded: 'Order loaded as new', waLabel: 'WhatsApp number to send orders', clientsList: 'Saved clients (tap × to delete)', artsList: 'Saved items (tap × to delete)', restore: 'Restore list', searchArt: 'Search item…', close: 'Close', noClientsChip: 'No clients', waPrompt: 'WhatsApp number to send orders (with country code, e.g. 34600000000):', pdfDone: 'PDF created', share: 'Share / Save', open: 'Open', tip: 'PDF shows the file. WhatsApp opens the chat with the shop number and the order text ready to send. Print opens the PDF for printing.', waTip: 'Chat opened with the order text — press Send. The PDF was saved too (Files › Downloads).', waAllTip: 'Chat opened with all of today\'s orders — press Send.',  waTextNote: 'Order attached as PDF', order: 'ORDER', date: 'Date', clientLbl: 'Client', received: 'Received', delivered: 'Delivered', waWeight: 'Weight: filled in at the warehouse when weighing.', ud: 'unit', file: 'Order' },
-  es: { client: 'Cliente', clientPh: 'Nombre del cliente', items: 'Artículos', add: 'Siguiente artículo', item: 'Artículo', unit: 'Unidad', weight: 'Peso', itemPh: 'Escribe un artículo…', weightHint: 'El peso se deja en blanco: lo completa el almacén al pesar.', weightTitle: 'Lo completa el almacén', settings: 'Ajustes', new: 'Nuevo', print: 'Imprimir', history: 'Pedidos anteriores', noHistory: 'Todavía no hay pedidos', repeat: 'Repetir', remove: 'Eliminar', confirmRemove: '¿Eliminar este pedido de la lista?', artCount: 'art.', printAll: 'Imprimir todos (1 pág. por cliente)', printFlow: 'Imprimir todos juntos', printNone: 'Todavía no hay pedidos para imprimir', waAll: 'WhatsApp todos', waAllHead: 'PEDIDOS',  clientsTitle: 'Clients', searchClient: 'Search client…', recent: 'Recent', ordersWord: n => n + (n === 1 ? ' order' : ' orders'), noClientsList: 'No clients yet', clientsTitle: 'Clientes', searchClient: 'Buscar cliente…', recent: 'Recientes', ordersWord: n => n + (n === 1 ? ' pedido' : ' pedidos'), noClientsList: 'Todavía no hay clientes', phoneLbl: 'WhatsApp', phonePh: 'WhatsApp del cliente', noteLbl: 'Nota', notePh: 'ej. sin cebolla los martes · portal 2º B', usualLoad: 'Pedido habitual', usualSave: 'Guardar como habitual', done: 'Imprimir este cliente', doneMsg: 'Pedido guardado como hecho', doneLbl: 'Impreso', printTip: 'En el menú elige Imprimir (o Guardar archivo)', usualSaved: 'Pedido habitual guardado para este cliente', usualNone: 'Este cliente aún no tiene pedido habitual — añade artículos y pulsa Guardar', needClient: 'Escribe primero el nombre del cliente', reminder: 'Recordatorio', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Añade antes el WhatsApp del cliente (campo WhatsApp)',  addClient: q => `+ Añadir cliente «${q}»`, addItem: q => `+ Añadir «${q}»`, noClients: 'Sin clientes guardados todavía', noResults: 'Sin resultados', savedArt: 'Artículo guardado: ', savedClient: 'Cliente guardado: ', addOne: 'Añade al menos un artículo', loaded: 'Pedido cargado como nuevo', waLabel: 'Número de WhatsApp para enviar los pedidos', clientsList: 'Clientes guardados (toca × para borrar)', artsList: 'Artículos guardados (toca × para borrar)', restore: 'Restaurar lista', searchArt: 'Buscar artículo…', close: 'Cerrar', noClientsChip: 'Sin clientes', waPrompt: 'Número de WhatsApp para enviar los pedidos (con prefijo de país, ej. 34600000000):', pdfDone: 'PDF generado', share: 'Compartir / Guardar', open: 'Abrir', tip: 'PDF muestra el archivo. WhatsApp abre el chat con el número de la tienda y el texto del pedido listo para enviar. Imprimir abre el PDF para imprimir.', waTip: 'Chat abierto con el texto del pedido — pulsa Enviar. El PDF también se ha guardado (Archivos › Descargas).', waAllTip: 'Chat abierto con todos los pedidos de hoy — pulsa Enviar.',  waTextNote: 'Pedido adjunto en PDF', order: 'PEDIDO', date: 'Fecha', clientLbl: 'Cliente', received: 'Recibido', delivered: 'Entregado', waWeight: 'Peso: se completa en el almacén al pesar.', ud: 'ud', file: 'Pedido' }
+  en: { client: 'Client', clientPh: 'Client name', items: 'Items', add: 'Next item', item: 'Item', unit: 'Unit', weight: 'Weight', itemPh: 'Item…', weightHint: 'The weight column stays blank: the warehouse fills it in when weighing.', weightTitle: 'Filled in at the warehouse', settings: 'Settings', new: 'New', print: 'Print', history: 'Previous orders', noHistory: 'No orders yet', repeat: 'Repeat', remove: 'Remove', confirmRemove: 'Remove this order from the list?', artCount: 'items', printAll: 'Print all (page per client)', printFlow: 'Print all together', printNone: 'No orders yet to print', waAll: 'WhatsApp all', waAllHead: 'ORDERS',  clientsTitle: 'Clients', searchClient: 'Search client…', recent: 'Recent', ordersWord: n => n + (n === 1 ? ' order' : ' orders'), noClientsList: 'No clients yet', phoneLbl: 'WhatsApp', phonePh: 'Client\'s WhatsApp number', noteLbl: 'Note', notePh: 'e.g. no onions on Tuesdays · door 2nd B', usualLoad: 'Usual order', usualSave: 'Save as usual order', done: 'Print this client', doneMsg: 'Order saved as done', doneLbl: 'Printed', printTip: 'In the menu choose Print (or Save File)', usualSaved: 'Usual order saved for this client', usualNone: 'This client has no usual order yet — add items and press Save', needClient: 'Type the client name first', reminder: 'Reminder', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Add the client\'s WhatsApp number first (in the WhatsApp field)',  addClient: q => `+ Add client "${q}"`, addItem: q => `+ Add "${q}"`, noClients: 'No clients saved yet', noResults: 'No results', savedArt: 'Item saved: ', savedClient: 'Client saved: ', addOne: 'Add at least one item', loaded: 'Order loaded as new', waLabel: 'WhatsApp number to send orders', clientsList: 'Saved clients (tap × to delete)', artsList: 'Saved items (tap × to delete)', restore: 'Restore list', searchArt: 'Search item…', close: 'Close', noClientsChip: 'No clients', waPrompt: 'WhatsApp number to send orders (with country code, e.g. 34600000000):', pdfDone: 'PDF created', share: 'Share / Save', open: 'Open', tip: 'PDF shows the file. WhatsApp opens the chat with the shop number and the order text ready to send. Print opens the PDF for printing.', waTip: 'Chat opened with the order text — press Send. The PDF was saved too (Files › Downloads).', waAllTip: 'Chat opened with all of today\'s orders — press Send.',  waTextNote: 'Order attached as PDF', order: 'ORDER', date: 'Date', clientLbl: 'Client', received: 'Received', delivered: 'Delivered', waWeight: 'Weight: filled in at the warehouse when weighing.', ud: 'unit', file: 'Order' },
+  es: { client: 'Cliente', clientPh: 'Nombre del cliente', items: 'Artículos', add: 'Siguiente artículo', item: 'Artículo', unit: 'Unidad', weight: 'Peso', itemPh: 'Artículo…', weightHint: 'El peso se deja en blanco: lo completa el almacén al pesar.', weightTitle: 'Lo completa el almacén', settings: 'Ajustes', new: 'Nuevo', print: 'Imprimir', history: 'Pedidos anteriores', noHistory: 'Todavía no hay pedidos', repeat: 'Repetir', remove: 'Eliminar', confirmRemove: '¿Eliminar este pedido de la lista?', artCount: 'art.', printAll: 'Imprimir todos (1 pág. por cliente)', printFlow: 'Imprimir todos juntos', printNone: 'Todavía no hay pedidos para imprimir', waAll: 'WhatsApp todos', waAllHead: 'PEDIDOS',  clientsTitle: 'Clients', searchClient: 'Search client…', recent: 'Recent', ordersWord: n => n + (n === 1 ? ' order' : ' orders'), noClientsList: 'No clients yet', clientsTitle: 'Clientes', searchClient: 'Buscar cliente…', recent: 'Recientes', ordersWord: n => n + (n === 1 ? ' pedido' : ' pedidos'), noClientsList: 'Todavía no hay clientes', phoneLbl: 'WhatsApp', phonePh: 'WhatsApp del cliente', noteLbl: 'Nota', notePh: 'ej. sin cebolla los martes · portal 2º B', usualLoad: 'Pedido habitual', usualSave: 'Guardar como habitual', done: 'Imprimir este cliente', doneMsg: 'Pedido guardado como hecho', doneLbl: 'Impreso', printTip: 'En el menú elige Imprimir (o Guardar archivo)', usualSaved: 'Pedido habitual guardado para este cliente', usualNone: 'Este cliente aún no tiene pedido habitual — añade artículos y pulsa Guardar', needClient: 'Escribe primero el nombre del cliente', reminder: 'Recordatorio', reminderMsg: c => `Hola ${c}, soy de Alrai. Mañana es su día de reparto. ¿Repetimos lo de siempre? Respóndame a este mensaje.`, noPhone: 'Añade antes el WhatsApp del cliente (campo WhatsApp)',  addClient: q => `+ Añadir cliente «${q}»`, addItem: q => `+ Añadir «${q}»`, noClients: 'Sin clientes guardados todavía', noResults: 'Sin resultados', savedArt: 'Artículo guardado: ', savedClient: 'Cliente guardado: ', addOne: 'Añade al menos un artículo', loaded: 'Pedido cargado como nuevo', waLabel: 'Número de WhatsApp para enviar los pedidos', clientsList: 'Clientes guardados (toca × para borrar)', artsList: 'Artículos guardados (toca × para borrar)', restore: 'Restaurar lista', searchArt: 'Buscar artículo…', close: 'Cerrar', noClientsChip: 'Sin clientes', waPrompt: 'Número de WhatsApp para enviar los pedidos (con prefijo de país, ej. 34600000000):', pdfDone: 'PDF generado', share: 'Compartir / Guardar', open: 'Abrir', tip: 'PDF muestra el archivo. WhatsApp abre el chat con el número de la tienda y el texto del pedido listo para enviar. Imprimir abre el PDF para imprimir.', waTip: 'Chat abierto con el texto del pedido — pulsa Enviar. El PDF también se ha guardado (Archivos › Descargas).', waAllTip: 'Chat abierto con todos los pedidos de hoy — pulsa Enviar.',  waTextNote: 'Pedido adjunto en PDF', order: 'PEDIDO', date: 'Fecha', clientLbl: 'Cliente', received: 'Recibido', delivered: 'Entregado', waWeight: 'Peso: se completa en el almacén al pesar.', ud: 'ud', file: 'Pedido' }
 };
 const t = (k, vars) => { let s = T[LANG][k]; if (typeof s === 'function') s = s(vars && vars.q); return s; };
 const DEFAULT_ARTS = {
@@ -196,7 +196,7 @@ const today = () => new Date().toLocaleDateString(LANG === 'es' ? 'es-ES' : 'en-
 (function applyTexts() {
   document.documentElement.lang = LANG;
   $('lClient').textContent = t('client'); $('client').placeholder = t('clientPh'); $('lItems').textContent = t('items'); $('btnAdd').textContent = t('add');
-  $('cols').children[0].textContent = t('item'); $('cols').children[1].textContent = t('unit'); $('cols').children[2].textContent = t('weight');
+  $('cols').children[0].textContent = t('unit'); $('cols').children[1].textContent = t('item'); $('cols').children[2].textContent = t('weight');
   $('hint').textContent = t('weightHint'); $('btnDone').textContent = t('done');
   $('btnClist').textContent = t('clientsTitle'); $('lClientsTitle').textContent = t('clientsTitle'); $('cSearch').placeholder = t('searchClient'); $('btnCloseClients').textContent = t('close');
     $('btnSettings').textContent = t('settings'); $('btnNew').textContent = t('new'); $('lHistT').textContent = t('history'); 
@@ -212,13 +212,13 @@ function renderRows(focusIdx) {
   const rows = $('rows'); rows.innerHTML = '';
   order.items.forEach((it, i) => {
     const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = `<div style="position:relative"><input class="art" autocomplete="off" autocapitalize="words" placeholder="${esc(t('itemPh'))}" value="${esc(it.name)}" oninput="onArt(${i},this.value)" onfocus="suggestArt(${i},this)" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'art',${i})"><div class="pop" id="pop${i}"></div></div>
-      <input class="qty" inputmode="numeric" type="number" min="0" placeholder="0" value="${esc(it.qty)}" oninput="order.items[${i}].qty=this.value" onkeydown="return keyNav(event,'qty',${i})">
+    r.innerHTML = `<input class="qty c1" inputmode="numeric" type="number" min="0" placeholder="0" value="${esc(it.qty)}" oninput="order.items[${i}].qty=this.value" onkeydown="return keyNav(event,'qty',${i})">
+      <div style="position:relative" class="c2"><input class="art" autocomplete="off" autocapitalize="words" placeholder="${esc(t('itemPh'))}" value="${esc(it.name)}" oninput="onArt(${i},this.value)" onfocus="suggestArt(${i},this)" onblur="setTimeout(hidePops,150)" onkeydown="return keyNav(event,'art',${i})"><div class="pop" id="pop${i}"></div></div>
       <div class="peso" title="${esc(t('weightTitle'))}">—</div>
       <button class="del" onclick="delRow(${i})">×</button>`;
     rows.appendChild(r);
   });
-  if (focusIdx !== undefined && focusIdx >= 0) rows.children[focusIdx].querySelector('.art').focus();
+  if (focusIdx !== undefined && focusIdx >= 0) rows.children[focusIdx].querySelector('.qty').focus();
 }
 function onArt(i, v) { order.items[i].name = v; suggestArt(i); }
 function commitArt(i) { const n = order.items[i].name.trim(); if (!n) return; if (arts.some(a => norm(a).startsWith(norm(n)))) return; if (!arts.some(a => norm(a) === norm(n))) { arts.push(n); arts.sort((a,b)=>a.localeCompare(b)); set(K.arts, arts); toast(t('savedArt') + n); } }
@@ -238,18 +238,18 @@ function renderPop(pop, list, q, onPick, noneText, newLabel) {
   pop.innerHTML = html; pop.classList.add('show'); AC = { idx: 0 };
 }
 function suggestClient() { renderPop($('popClient'), clients, $('client').value.trim(), 'pickClient(', t('noClients'), T[LANG].addClient); }
-function pickClient(isNew, name) { if (!isNew && name) $('client').value = name; commitClient(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.art').focus(); }
+function pickClient(isNew, name) { if (!isNew && name) $('client').value = name; commitClient(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.qty').focus(); }
 function suggestArt(i, inp) { renderPop($('pop' + i), arts, (inp ? inp.value : order.items[i].name).trim(), `pickArtFor(${i}, `, t('noResults'), T[LANG].addItem); }
-function pickArtFor(i, isNew, name) { const inp = $('rows').children[i].querySelector('.art'); if (!isNew && name) inp.value = name; order.items[i].name = inp.value; commitArt(i); hidePops(); $('rows').children[i].querySelector('.qty').focus(); }
+function pickArtFor(i, isNew, name) { const inp = $('rows').children[i].querySelector('.art'); if (!isNew && name) inp.value = name; order.items[i].name = inp.value; commitArt(i); hidePops(); addRow(); }
 function keyNav(e, kind, i) {
   const k = e.key; const pop = kind === 'client' ? $('popClient') : $('pop' + i);
   if (k === 'ArrowDown' || k === 'ArrowUp') { if (!pop.classList.contains('show')) return; const divs = [...pop.children].filter(d => !d.classList.contains('none')); if (!divs.length) return; e.preventDefault(); AC.idx = (AC.idx + (k === 'ArrowDown' ? 1 : -1) + divs.length) % divs.length; divs.forEach((d, j) => d.classList.toggle('on', j === AC.idx)); divs[AC.idx].scrollIntoView({ block: 'nearest' }); return; }
   if (k === 'Enter') {
     e.preventDefault();
     if (pop.classList.contains('show')) { const divs = [...pop.children].filter(d => !d.classList.contains('none')); const sel = divs[AC.idx] || divs[0]; if (sel) { sel.click(); return; } }
-    if (kind === 'client') { commitClient(); hidePops(); $('rows').children[0].querySelector('.art').focus(); }
-    else if (kind === 'art') { commitArt(i); hidePops(); $('rows').children[i].querySelector('.qty').focus(); }
-    else if (kind === 'qty') { commitArt(i); hidePops(); addRow(); }
+    if (kind === 'client') { commitClient(); hidePops(); $('rows').children[0].querySelector('.qty').focus(); }
+    else if (kind === 'art') { commitArt(i); hidePops(); addRow(); }
+    else if (kind === 'qty') { hidePops(); $('rows').children[i].querySelector('.art').focus(); }
     return;
   }
   if (k === 'Backspace' && kind === 'qty' && e.target.value === '' && order.items[i].name === '' && order.items.length > 1) { e.preventDefault(); delRow(i); $('rows').children[Math.max(0, i - 1)].querySelector('.qty').focus(); }
@@ -291,10 +291,11 @@ function drawOrder(o) {
     if (o.phone) text(nx + String(o.client).length * 22 * 0.56 + 14, H - 66, 13, o.phone);
     if (o.note) text(nx, H - 88, 13, t('noteLbl') + ': ' + o.note);
     text(W - M, H - 58, 14, t('date') + ': ' + o.date, false, true);
-    text(M, TOP, 15, t('item').toUpperCase(), true);
-    text(M + CW * 2 - 26, TOP, 15, t('unit').toUpperCase(), true, true);
+    { const ul = t('unit').toUpperCase(); text(M + CW / 2 - tw(15, ul) / 2, TOP, 15, ul, true); }
+    text(M + CW + 10, TOP, 15, t('item').toUpperCase(), true);
     text(M + CW * 2 + 10, TOP, 15, t('weight').toUpperCase(), true);
     line(M, TOP - 6, M + GW, TOP - 6);
+    line(M + CW + 4, TOP - 6, M + CW + 4, 44);
   };
   for (let p0 = 0; p0 < Math.max(o.items.length, 1); p0 += PER) {
     if (p0 > 0) pages.push(ops);
@@ -302,8 +303,8 @@ function drawOrder(o) {
     const chunk = o.items.slice(p0, p0 + PER);
     chunk.forEach((it, r) => {
       const yy = TOP - 34 - r * ROW; const nm = fit(it.name, CW - 10);
-      text(M, yy, nm[1], nm[0]);
-      text(M + CW * 2 - 8, yy, FS, it.qty || '', false, true);
+      { const q = String(it.qty || ''); text(M + CW / 2 - tw(FS, q) / 2, yy, FS, q); }
+      text(M + CW + 10, yy, nm[1], nm[0]);
       box(M + CW * 2 + 2, yy - 9, CW - 6, BOXH);
     });
     /* ruled lines for the empty rows — the sheet reads as a complete form and the page looks full */
@@ -373,7 +374,7 @@ function renderRecent() { const rec = recentClients().slice(0, 8); const extra =
 function openClients() { $('cSearch').value = ''; renderClientList(); $('clientsSheet').classList.add('show'); }
 function closeClients() { $('clientsSheet').classList.remove('show'); }
 function renderClientList() { const q = norm($('cSearch').value.trim()); const list = clients.filter(c => !q || norm(c).includes(q)); $('clientList').innerHTML = list.map(c => { const os = orders.filter(o => norm(o.client) === norm(c)); return `<div onclick="pickFromList(${attr(c)})"><b>${esc(c)}</b><span>${os.length ? T[LANG].ordersWord(os.length) + (os[0].date ? ' · ' + os[0].date : '') : ''}</span></div>`; }).join('') || `<div class="none">${esc(t('noClientsList'))}</div>`; }
-function pickFromList(name) { $('client').value = name; commitClient(); closeClients(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.art').focus(); }
+function pickFromList(name) { $('client').value = name; commitClient(); closeClients(); hidePops(); const all = $('rows').children; all[all.length - 1].querySelector('.qty').focus(); }
 $('clientsSheet').addEventListener('click', e => { if (e.target === $('clientsSheet')) closeClients(); });
 renderRecent();
 
