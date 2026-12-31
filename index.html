@@ -292,7 +292,7 @@ function drawOrder(o) {
     if (o.note) text(nx, H - 88, 13, t('noteLbl') + ': ' + o.note);
     text(W - M, H - 58, 14, t('date') + ': ' + o.date, false, true);
     { const ul = t('unit').toUpperCase(); text(M + CW / 2 - tw(15, ul) / 2, TOP, 15, ul, true); }
-    text(M + CW + 10, TOP, 15, t('item').toUpperCase(), true);
+    { const il = t('item').toUpperCase(); text(M + CW + CW / 2 - tw(15, il) / 2, TOP, 15, il, true); }
     text(M + CW * 2 + 10, TOP, 15, t('weight').toUpperCase(), true);
     line(M, TOP - 6, M + GW, TOP - 6);
     line(M + CW + 4, TOP - 6, M + CW + 4, TOP - 34 - (PER - 1) * ROW - 10);
@@ -308,7 +308,7 @@ function drawOrder(o) {
     chunk.forEach((it, r) => {
       const yy = TOP - 34 - r * ROW; const nm = fit(it.name, CW - 10);
       { const q = String(it.qty || ''); text(M + CW / 2 - tw(FS, q) / 2, yy, FS, q); }
-      text(M + CW + 10, yy, nm[1], nm[0]);
+      text(M + CW + CW / 2 - tw(nm[1], nm[0]) / 2, yy, nm[1], nm[0]);
       box(M + CW * 2 + 2, yy - 9, CW - 6, BOXH);
     });
   }
